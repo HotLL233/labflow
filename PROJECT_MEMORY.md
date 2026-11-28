@@ -2,12 +2,14 @@
 
 > 更新：2026-11-28。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式应用：**v2.5.14**；源码：`source/LabFlow-PostgreSQL-v2.5.14/`。
-> 正式标签源码：`bc21c372e6d399f7475a3e7e1a130f7cfea3c0ff`；注释标签对象：`86ddc10965f01312937e1e4b094e204575266b80`。
-> [Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.14) 和 GHCR 已发布。Windows 两包及三份交付文件从正式 CI 归档取回，与 Release 大小及 SHA-256 一致，内嵌版本 `2.5.14.0`。GHCR `2.5.14` 与 `latest` 摘要均为 `sha256:bb29330472a91c50be2b7551d4f13f0d7b4a85ba860be459891da9fdf259d073`，已核对 `linux/amd64` 版本和源码标记。
-> 本地 Build/All、前端 327 项和隔离 PostgreSQL 后端 432 项通过（4 项既有忽略）。Windows 两包本地预验收通过；正式 [Windows CI](https://github.com/HotLL233/labflow/actions/runs/46105840652) 与 [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46105840690) 均成功；正式 Windows 交付清单与标签的 Build/All 报告匹配。未部署现网，未执行生产备份升级、原生 Excel 重算、安装/卸载生命周期或容器业务运行。
+> 当前正式应用：**v2.5.15**；源码：`source/LabFlow-PostgreSQL-v2.5.15/`。
+> 正式标签源码：`b717fa9a24eb51c83e454ef57db7da12897ebe91`；注释标签对象：`26c4d8ebc4abbf76ade49c755a6231d20eccbba4`。
+> [Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.15) 和 GHCR 已发布。Windows 两包及三份交付文件从正式 CI 归档取回，与 Release 大小及 SHA-256 一致，内嵌版本 `2.5.15.0`。GHCR `2.5.15` 与 `latest` 摘要均为 `sha256:5a8d5dd00d466b9ff42c424b8d83730d783501ea7dda727e8f63321bebad889d`，已核对 `linux/amd64` 版本和源码标记。
+> 本地 Integration/All、前端 329 项和隔离 PostgreSQL 后端 433 项通过（4 项既有忽略）。Windows 两包本地预验收通过；正式 [Windows CI](https://github.com/HotLL233/labflow/actions/runs/46149124269) 与 [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46149124282) 均成功。未部署现网，未执行生产备份升级、原生 Excel 重算、安装/卸载生命周期或容器业务运行。
 
 ## 本轮交付结论
+
+- v2.5.15 正式交付：刷新保留分析检测和研发送样人员记录页码，修改实际查询范围时回到第一页，越界时回到最后一页。分析检测原始记录导出补仪器、倍率及辅助记录并去重；研发送样原始记录保留高项、仪器历史快照，按所选送样人缩小明细，不改变退回/作废排除规则。无新增数据库迁移。详见 [v2.5.15 更新说明](source/LabFlow-PostgreSQL-v2.5.15/更新说明.md)。
 
 - v2.5.14 正式交付：批量删除与重核计费同事务；来源有有效工作量时禁止删除、撤回取样或退回。研发明细区分步骤录入与样品完成，类型金额表复用项目金额口径，新普通记录冻结价格。以 v2.5.13 运行合成数据并备份还原，启动新程序后同月有效金额从 480 降至 240，仅作废两笔失效费用，保留原账、不回填历史普通单价，重启后结果不变。详见 [v2.5.14 更新说明](source/LabFlow-PostgreSQL-v2.5.14/更新说明.md)。
 
