@@ -3,6 +3,8 @@
 当前正式应用版本：**v2.5.15**。当前业务源码：`source/LabFlow-PostgreSQL-v2.5.15/`。
 本版修复分析检测和研发送样统计切回页面时跳回第一页的问题，补齐人员原始记录导出的仪器、倍率或高项等字段。详见[更新说明](source/LabFlow-PostgreSQL-v2.5.15/更新说明.md)。
 
+未发布的 [v2.5.16](source/LabFlow-PostgreSQL-v2.5.16/更新说明.md) 修复实验室和项目汇总的分组与合并，人员原始记录仍逐条导出。
+
 保留默认关闭的 [Keycloak 统一登录试点](source/LabFlow-PostgreSQL-v2.5.15/docs/统一登录试点.md)和可限定范围的[只读工作量 API](source/LabFlow-PostgreSQL-v2.5.15/docs/工作量API接入.md)。衡析接收端仍需适配。
 
 ## 开始开发
