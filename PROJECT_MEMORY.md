@@ -1,15 +1,15 @@
 # LabFlow 项目共享记忆与现行开发规则
 
-> 更新：2026-11-28。唯一现行长期记忆；历史原文用于追溯。
+> 更新：2026-11-29。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式应用：**v2.5.15**；源码：`source/LabFlow-PostgreSQL-v2.5.15/`。
-> 正式标签源码：`b717fa9a24eb51c83e454ef57db7da12897ebe91`；注释标签对象：`26c4d8ebc4abbf76ade49c755a6231d20eccbba4`。
-> [Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.15) 和 GHCR 已发布。Windows 两包及三份交付文件从正式 CI 归档取回，与 Release 大小及 SHA-256 一致，内嵌版本 `2.5.15.0`。GHCR `2.5.15` 与 `latest` 摘要均为 `sha256:5a8d5dd00d466b9ff42c424b8d83730d783501ea7dda727e8f63321bebad889d`，已核对 `linux/amd64` 版本和源码标记。
-> 本地 Integration/All、前端 329 项和隔离 PostgreSQL 后端 433 项通过（4 项既有忽略）。Windows 两包本地预验收通过；正式 [Windows CI](https://github.com/HotLL233/labflow/actions/runs/46149124269) 与 [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46149124282) 均成功。未部署现网，未执行生产备份升级、原生 Excel 重算、安装/卸载生命周期或容器业务运行。
+> 当前正式应用：**v2.5.16**；源码：`source/LabFlow-PostgreSQL-v2.5.16/`。
+> 正式标签源码：`1dccb280385b46b36fa155ad57a336fe0750d2fd`；注释标签对象：`6aed7183bb3c493a19797b30a63f4a18c161d62e`。
+> [Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.16) 和 GHCR 已发布。Windows 两包及三份交付文件从正式 CI 归档取回，与 Release 大小及 SHA-256 一致，内嵌版本 `2.5.16.0`。GHCR `2.5.16` 与 `latest` 摘要均为 `sha256:0e1bc2daa54ba1ede69c1ef48b4017822499ec27d3863663514e93cc4dfbe5fb`，已核对 `linux/amd64` 版本和源码标记。
+> 本地 Integration/All、前端 329 项和隔离 PostgreSQL 后端 435 项通过（4 项既有忽略）。Windows 两包本地预验收通过；正式 [Windows CI](https://github.com/HotLL233/labflow/actions/runs/46269360093) 与 [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46269360087) 均成功。未部署现网，未执行生产备份升级、原生 Excel 重算、安装/卸载生命周期或容器业务运行。
 
 ## 本轮交付结论
 
-- v2.5.16 开发中，未发布：人员原始记录按业务时间倒序逐条导出，数据行不合并；实验室/项目汇总和总表才按报表维度分组合并。普通记录和多步骤计费明细不再分割同组小计。不改变统计口径，无新增数据库迁移。
+- v2.5.16 正式交付：人员原始记录按业务时间倒序逐条导出，数据行不合并；实验室/项目汇总和对应总表按报表维度分组合并。普通记录和多步骤计费明细不再分割同组小计。不改变统计口径，无新增数据库迁移。详见 [v2.5.16 更新说明](source/LabFlow-PostgreSQL-v2.5.16/更新说明.md)。
 
 - v2.5.15 正式交付：刷新保留分析检测和研发送样人员记录页码，修改实际查询范围时回到第一页，越界时回到最后一页。分析检测原始记录导出补仪器、倍率及辅助记录并去重；研发送样原始记录保留高项、仪器历史快照，按所选送样人缩小明细，不改变退回/作废排除规则。无新增数据库迁移。详见 [v2.5.15 更新说明](source/LabFlow-PostgreSQL-v2.5.15/更新说明.md)。
 
