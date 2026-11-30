@@ -1,13 +1,15 @@
 # LabFlow 项目共享记忆与现行开发规则
 
-> 更新：2026-11-29。唯一现行长期记忆；历史原文用于追溯。
+> 更新：2026-11-30。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式应用：**v2.5.16**；源码：`source/LabFlow-PostgreSQL-v2.5.16/`。
-> 正式标签源码：`1dccb280385b46b36fa155ad57a336fe0750d2fd`；注释标签对象：`6aed7183bb3c493a19797b30a63f4a18c161d62e`。
-> [Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.16) 和 GHCR 已发布。Windows 两包及三份交付文件从正式 CI 归档取回，与 Release 大小及 SHA-256 一致，内嵌版本 `2.5.16.0`。GHCR `2.5.16` 与 `latest` 摘要均为 `sha256:0e1bc2daa54ba1ede69c1ef48b4017822499ec27d3863663514e93cc4dfbe5fb`，已核对 `linux/amd64` 版本和源码标记。
-> 本地 Integration/All、前端 329 项和隔离 PostgreSQL 后端 435 项通过（4 项既有忽略）。Windows 两包本地预验收通过；正式 [Windows CI](https://github.com/HotLL233/labflow/actions/runs/46269360093) 与 [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46269360087) 均成功。未部署现网，未执行生产备份升级、原生 Excel 重算、安装/卸载生命周期或容器业务运行。
+> 当前正式应用：**v2.5.17**；源码：`source/LabFlow-PostgreSQL-v2.5.17/`。
+> 正式标签源码：`8a121d7ed4d2be260de3ddcbb691c49a4bbb6233`；注释标签对象：`e0416ec9d689343baaf9efde50d6a18fdd91326a`。
+> [Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.17) 和 GHCR 已发布。Windows 两包及三份交付文件从正式 CI 归档取回，与 Release 大小及 SHA-256 一致，内嵌版本 `2.5.17.0`。GHCR `2.5.17` 与 `latest` 摘要均为 `sha256:e5b74a0649ac687ab6708d3e876edc8a80cd82276bc3ad3cf0fe5d60916fea82`，已核对 `linux/amd64` 版本和源码标记。
+> 本地 Build/All、前端 329 项和隔离 PostgreSQL 后端 436 项通过（4 项既有忽略）。Windows 两包本地预验收通过；正式 [Windows CI](https://github.com/HotLL233/labflow/actions/runs/46382375278) 与 [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46382375186) 均成功。未部署现网，未执行真实钉钉群投递、生产升级、安装/卸载生命周期或容器业务运行。
 
 ## 本轮交付结论
+
+- v2.5.17 正式交付：通知中心的公网地址配置一次后，钉钉新业务消息按研发送样、样品登记和人员变动通知自动附加记录链接。默认关闭，保留已有模板和权限，无新增数据库迁移。详见 [v2.5.17 更新说明](source/LabFlow-PostgreSQL-v2.5.17/更新说明.md)。
 
 - v2.5.16 正式交付：人员原始记录按业务时间倒序逐条导出，数据行不合并；实验室/项目汇总和对应总表按报表维度分组合并。普通记录和多步骤计费明细不再分割同组小计。不改变统计口径，无新增数据库迁移。详见 [v2.5.16 更新说明](source/LabFlow-PostgreSQL-v2.5.16/更新说明.md)。
 
