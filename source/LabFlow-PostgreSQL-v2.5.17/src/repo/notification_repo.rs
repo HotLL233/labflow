@@ -1639,9 +1639,11 @@ pub fn deliveries_page(
 pub(crate) const PUBLIC_BASE_URL_KEY: &str = "notification_public_base_url";
 
 pub(crate) fn public_base_url_on_conn(conn: &postgres_compat::Connection) -> Result<String> {
-    Ok(crate::repo::settings_repo::get_on_conn(conn, PUBLIC_BASE_URL_KEY)?
-        .and_then(|setting| serde_json::from_str(&setting.value).ok())
-        .unwrap_or_default())
+    Ok(
+        crate::repo::settings_repo::get_on_conn(conn, PUBLIC_BASE_URL_KEY)?
+            .and_then(|setting| serde_json::from_str(&setting.value).ok())
+            .unwrap_or_default(),
+    )
 }
 
 pub fn summary(pool: &DbPool) -> Result<NotificationSummary> {

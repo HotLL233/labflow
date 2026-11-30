@@ -307,7 +307,9 @@ async fn save_link_settings(
         "management",
     )?;
     tx.commit()?;
-    Ok(Json(ApiResponse::ok(NotificationLinkSettings { public_base_url })))
+    Ok(Json(ApiResponse::ok(NotificationLinkSettings {
+        public_base_url,
+    })))
 }
 async fn channels(
     State(pool): State<DbPool>,
@@ -860,11 +862,22 @@ mod tests {
             conn.query_row("SELECT (SELECT COUNT(*) FROM notification_channels),(SELECT COUNT(*) FROM notification_rules),(SELECT COUNT(*) FROM notification_templates),(SELECT COUNT(*) FROM audit_log WHERE module='notifications')",[],|row|Ok((row.get::<_,i64>(0)?,row.get::<_,i64>(1)?,row.get::<_,i64>(2)?,row.get::<_,i64>(3)?))).unwrap()
         };
         let before = snapshot();
-        let link_input = |value: &str| Json(NotificationLinkSettings { public_base_url: value.into() });
+        let link_input = |value: &str| {
+            Json(NotificationLinkSettings {
+                public_base_url: value.into(),
+            })
+        };
         conn.execute("ALTER TABLE audit_log ADD CONSTRAINT block_notification_audit CHECK (module<>'notifications') NOT VALID",[]).unwrap();
-        assert!(save_link_settings(State(pool.clone()), headers.clone(), link_input("https://labflow.example.test/"))
-            .await.is_err());
-        assert!(notification_repo::public_base_url_on_conn(&conn).unwrap().is_empty());
+        assert!(save_link_settings(
+            State(pool.clone()),
+            headers.clone(),
+            link_input("https://labflow.example.test/")
+        )
+        .await
+        .is_err());
+        assert!(notification_repo::public_base_url_on_conn(&conn)
+            .unwrap()
+            .is_empty());
         assert!(create_channel(
             State(pool.clone()),
             headers.clone(),
@@ -943,23 +956,65 @@ mod tests {
             [],
         )
         .unwrap();
-        assert!(matches!(save_link_settings(State(pool.clone()), HeaderMap::new(), link_input("https://labflow.example.test")).await, Err(AppError::Forbidden(_))));
-        assert!(matches!(save_link_settings(State(pool.clone()), headers.clone(), link_input("https://labflow.example.test/path")).await, Err(AppError::Validation(_))));
+        assert!(matches!(
+            save_link_settings(
+                State(pool.clone()),
+                HeaderMap::new(),
+                link_input("https://labflow.example.test")
+            )
+            .await,
+            Err(AppError::Forbidden(_))
+        ));
+        assert!(matches!(
+            save_link_settings(
+                State(pool.clone()),
+                headers.clone(),
+                link_input("https://labflow.example.test/path")
+            )
+            .await,
+            Err(AppError::Validation(_))
+        ));
         let saved = save_link_settings(
             State(pool.clone()),
             headers.clone(),
             link_input("https://labflow.example.test/"),
         )
         .await
-        .unwrap().0.data.unwrap();
+        .unwrap()
+        .0
+        .data
+        .unwrap();
         assert_eq!(saved.public_base_url, "https://labflow.example.test");
-        assert_eq!(notification_repo::summary(&pool).unwrap().public_base_url, "https://labflow.example.test");
-        let preview = preview_template(State(pool.clone()), headers.clone(), Path("sample_info_rejected:icp".into()), Json(template_input())).await.unwrap().0.data.unwrap();
-        assert!(preview["markdown"].as_str().unwrap().contains("https://labflow.example.test/sample-info/entry?record_id=1&type=icp"));
+        assert_eq!(
+            notification_repo::summary(&pool).unwrap().public_base_url,
+            "https://labflow.example.test"
+        );
+        let preview = preview_template(
+            State(pool.clone()),
+            headers.clone(),
+            Path("sample_info_rejected:icp".into()),
+            Json(template_input()),
+        )
+        .await
+        .unwrap()
+        .0
+        .data
+        .unwrap();
+        assert!(preview["markdown"]
+            .as_str()
+            .unwrap()
+            .contains("https://labflow.example.test/sample-info/entry?record_id=1&type=icp"));
         let cleared = save_link_settings(State(pool.clone()), headers.clone(), link_input(""))
-            .await.unwrap().0.data.unwrap();
+            .await
+            .unwrap()
+            .0
+            .data
+            .unwrap();
         assert!(cleared.public_base_url.is_empty());
-        assert!(notification_repo::summary(&pool).unwrap().public_base_url.is_empty());
+        assert!(notification_repo::summary(&pool)
+            .unwrap()
+            .public_base_url
+            .is_empty());
         save_template(State(pool.clone()),headers.clone(),Path("sample_info_rejected:icp".into()),Json(serde_json::json!({"title":"Saved rejected title","footer":"Saved footer","fields":[]}))).await.unwrap();
         let loaded =
             notification_service::load_template(&pool, "sample_info_rejected:icp").unwrap();

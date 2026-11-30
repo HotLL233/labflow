@@ -870,7 +870,9 @@ pub(crate) fn normalize_public_base_url(input: &str) -> Result<String> {
     if authority
         .trim_end_matches('/')
         .contains(['/', '@', '\\', '?', '#', '(', ')'])
-        || input.chars().any(|value| value.is_control() || value.is_whitespace())
+        || input
+            .chars()
+            .any(|value| value.is_control() || value.is_whitespace())
     {
         return Err(invalid());
     }
@@ -885,7 +887,9 @@ pub(crate) fn public_notification_link(base: &str, target: &str) -> Option<Strin
     if !target.starts_with('/')
         || target.starts_with("//")
         || target.contains('\\')
-        || target.chars().any(|value| value.is_control() || value.is_whitespace())
+        || target
+            .chars()
+            .any(|value| value.is_control() || value.is_whitespace())
     {
         return None;
     }
@@ -893,7 +897,11 @@ pub(crate) fn public_notification_link(base: &str, target: &str) -> Option<Strin
     if base.is_empty() {
         return None;
     }
-    Some(format!("{base}{target}").replace('(', "%28").replace(')', "%29"))
+    Some(
+        format!("{base}{target}")
+            .replace('(', "%28")
+            .replace(')', "%29"),
+    )
 }
 
 fn render_notification_footer(
@@ -1391,14 +1399,20 @@ mod integrity_tests;
 mod tests {
     #[test]
     fn public_notification_links_match_all_inbox_routes() {
-        use super::{normalize_public_base_url, public_notification_link, render_notification_footer};
+        use super::{
+            normalize_public_base_url, public_notification_link, render_notification_footer,
+        };
         let base = " http://labflow.example.test:8888/ ";
         let origin = "http://labflow.example.test:8888";
         assert_eq!(normalize_public_base_url(base).unwrap(), origin);
         for invalid in [
-            "labflow.example.test", "ftp://labflow.example.test", "https://user@labflow.example.test",
-            "https://labflow.example.test/foo", "https://labflow.example.test/?token=1",
-            "https://labflow.example.test/#anchor", "https://labflow.example.test\\wrong",
+            "labflow.example.test",
+            "ftp://labflow.example.test",
+            "https://user@labflow.example.test",
+            "https://labflow.example.test/foo",
+            "https://labflow.example.test/?token=1",
+            "https://labflow.example.test/#anchor",
+            "https://labflow.example.test\\wrong",
         ] {
             assert!(normalize_public_base_url(invalid).is_err(), "{invalid}");
         }
@@ -1407,23 +1421,51 @@ mod tests {
             ("rd_work_record", "/sample-records?record_id=17"),
             ("rd_work_record_rejected", "/sample-records?record_id=17"),
             ("rd_work_record_resubmitted", "/sample-records?record_id=17"),
-            ("sample_info", "/sample-info/entry?record_id=17&type=lc%26gc"),
-            ("sample_info_rejected", "/sample-info/entry?record_id=17&type=lc%26gc"),
-            ("personnel_change_feedback", "/personnel-change?notice_no=PC%2B1%2F2"),
-            ("personnel_change_feedback_rejected", "/personnel-change?notice_no=PC%2B1%2F2"),
-            ("personnel_change_feedback_approved", "/personnel-change?notice_no=PC%2B1%2F2"),
+            (
+                "sample_info",
+                "/sample-info/entry?record_id=17&type=lc%26gc",
+            ),
+            (
+                "sample_info_rejected",
+                "/sample-info/entry?record_id=17&type=lc%26gc",
+            ),
+            (
+                "personnel_change_feedback",
+                "/personnel-change?notice_no=PC%2B1%2F2",
+            ),
+            (
+                "personnel_change_feedback_rejected",
+                "/personnel-change?notice_no=PC%2B1%2F2",
+            ),
+            (
+                "personnel_change_feedback_approved",
+                "/personnel-change?notice_no=PC%2B1%2F2",
+            ),
         ] {
-            let target = crate::repo::notification_repo::notification_target_url(event, 17, &payload, "");
-            assert_eq!(public_notification_link(base, &target).unwrap(), format!("{origin}{expected}"));
+            let target =
+                crate::repo::notification_repo::notification_target_url(event, 17, &payload, "");
+            assert_eq!(
+                public_notification_link(base, &target).unwrap(),
+                format!("{origin}{expected}")
+            );
         }
         assert!(public_notification_link(base, "//other.example.test").is_none());
         assert!(public_notification_link("", "/sample-records").is_none());
         let link = public_notification_link(base, "/sample-records").unwrap();
-        assert_eq!(render_notification_footer("提示", &payload, Some(&link)), format!("提示\n\n[打开本条通知]({link})"));
+        assert_eq!(
+            render_notification_footer("提示", &payload, Some(&link)),
+            format!("提示\n\n[打开本条通知]({link})")
+        );
         let footer = "提示\n\n[查看记录]({{通知链接}})";
-        assert_eq!(render_notification_footer(footer, &payload, Some(&link)), format!("提示\n\n[查看记录]({link})"));
+        assert_eq!(
+            render_notification_footer(footer, &payload, Some(&link)),
+            format!("提示\n\n[查看记录]({link})")
+        );
         assert_eq!(render_notification_footer(footer, &payload, None), "提示");
-        assert_eq!(render_notification_footer("[旧链接](https://old.example.test)", &payload, None), "[旧链接](https://old.example.test)");
+        assert_eq!(
+            render_notification_footer("[旧链接](https://old.example.test)", &payload, None),
+            "[旧链接](https://old.example.test)"
+        );
     }
 
     #[test]
@@ -1593,7 +1635,9 @@ mod tests {
         let mut calls = Vec::new();
         super::process_pending_with_sender(&pool, 1, &mut |url, _, _, text, mobiles| {
             assert!(text.contains("保留模板正文"));
-            assert!(text.contains("[打开本条通知](https://labflow.example.test/sample-records?record_id=780001)"));
+            assert!(text.contains(
+                "[打开本条通知](https://labflow.example.test/sample-records?record_id=780001)"
+            ));
             calls.push((url.to_string(), mobiles.to_vec()));
             if url.ends_with("group-b") {
                 Err("mock retry 13900139000".into())
