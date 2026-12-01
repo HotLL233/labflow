@@ -124,4 +124,5 @@ v2.5.13,LabFlow-PostgreSQL-v2.5.13,True,True,published,修复人员反馈操作�
 v2.5.14,LabFlow-PostgreSQL-v2.5.14,True,True,published,修复批量删除计费及研发汇总；Windows 两包和 GHCR 已核验；合成备份试升级通过；未部署现网
 v2.5.15,LabFlow-PostgreSQL-v2.5.15,True,True,published,修复分析检测和研发送样刷新分页及人员明细导出；Windows 两包和 GHCR 已核验；未部署现网
 v2.5.16,LabFlow-PostgreSQL-v2.5.16,True,True,published,实验室和项目汇总分组合并；人员原始记录逐条导出；Windows 两包和 GHCR 已核验；未部署现网
-v2.5.17,LabFlow-PostgreSQL-v2.5.17,True,True,current-official,钉钉通知单次配置公网地址并自动生成记录链接；Windows 两包和 GHCR 已核验；未部署现网
+v2.5.17,LabFlow-PostgreSQL-v2.5.17,True,True,published,钉钉通知单次配置公网地址并自动生成记录链接；Windows 两包和 GHCR 已核验；未部署现网
+v2.5.18,LabFlow-PostgreSQL-v2.5.18,True,True,current-official,分步处理组倍率与检测人记录编辑；Windows 两包和 GHCR 已核验；未部署现网
