@@ -3,6 +3,8 @@
 当前正式应用版本：**v2.5.17**。当前业务源码：`source/LabFlow-PostgreSQL-v2.5.17/`。
 本版新增钉钉通知统一公网地址，配置一次即可自动生成对应记录链接。详见[更新说明](source/LabFlow-PostgreSQL-v2.5.17/更新说明.md)。
 
+下一版 **v2.5.18** 的变更见[分组倍率与记录编辑](source/LabFlow-PostgreSQL-v2.5.18/更新说明.md)；两渠道验证完成后更新正式下载入口。
+
 保留默认关闭的 [Keycloak 统一登录试点](source/LabFlow-PostgreSQL-v2.5.17/docs/统一登录试点.md)和可限定范围的[只读工作量 API](source/LabFlow-PostgreSQL-v2.5.17/docs/工作量API接入.md)。衡析接收端仍需适配。
 
 ## 开始开发
