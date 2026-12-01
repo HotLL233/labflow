@@ -1,9 +1,9 @@
 # labflow
 
-当前正式应用版本：**v2.5.18**。当前业务源码：`source/LabFlow-PostgreSQL-v2.5.18/`。
-本版支持分步检测按处理组设置金额倍率，删空后可重录，并增加检测人记录的方法和倍率更正。详见[更新说明](source/LabFlow-PostgreSQL-v2.5.18/更新说明.md)。
+当前正式应用版本为 **v2.5.19**，业务源码位于 `source/LabFlow-PostgreSQL-v2.5.19/`。
+分步录入按实际数量自动分组，各组按自己的处理方式完成适用步骤，续录自动沿用本组倍率。详见[更新说明](source/LabFlow-PostgreSQL-v2.5.19/更新说明.md)。
 
-保留默认关闭的 [Keycloak 统一登录试点](source/LabFlow-PostgreSQL-v2.5.18/docs/统一登录试点.md)和可限定范围的[只读工作量 API](source/LabFlow-PostgreSQL-v2.5.18/docs/工作量API接入.md)。衡析接收端仍需适配。
+保留默认关闭的 [Keycloak 统一登录试点](source/LabFlow-PostgreSQL-v2.5.19/docs/统一登录试点.md)和可限定范围的[只读工作量 API](source/LabFlow-PostgreSQL-v2.5.19/docs/工作量API接入.md)。衡析接收端仍需适配。
 
 ## 开始开发
 
@@ -17,7 +17,7 @@
 $projectRoot = Read-Host '输入实际项目目录'
 git clone --branch main --filter=blob:none --sparse https://github.com/HotLL233/labflow.git $projectRoot
 Set-Location -LiteralPath $projectRoot
-git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2.5.18
+git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2.5.19
 ```
 
 根 README、PROJECT_MEMORY、AGENTS 自动保留。版本目录以当时根 README 为准，不能把目录最大值当正式版。
@@ -25,7 +25,7 @@ git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2
 
 ```powershell
 git sparse-checkout add build-resources
-pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-PostgreSQL-v2.5.18 -InstallDependencies
+pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-PostgreSQL-v2.5.19 -InstallDependencies
 ```
 
 开发环境：Git、PowerShell 7、Node.js 24、Rust stable MSVC/C++ Build Tools；Windows本地出包需要 Inno Setup 6。
@@ -34,14 +34,14 @@ pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-
 
 ## 下载正式软件
 
-- [v2.5.18 Release 及校验文件](https://github.com/HotLL233/labflow/releases/tag/v2.5.18)
-- [已有完整服务器安装的热更新包](https://github.com/HotLL233/labflow/releases/download/v2.5.18/labflow-v2.5.18-hotupdate.exe)
-- [首次安装完整包](https://github.com/HotLL233/labflow/releases/download/v2.5.18/labflow-v2.5.18.exe)
-- Docker：`ghcr.io/hotll233/labflow:2.5.18`（`linux/amd64`）
+- [v2.5.19 Release 及校验文件](https://github.com/HotLL233/labflow/releases/tag/v2.5.19)
+- [已有完整服务器安装的热更新包](https://github.com/HotLL233/labflow/releases/download/v2.5.19/labflow-v2.5.19-hotupdate.exe)
+- [首次安装完整包](https://github.com/HotLL233/labflow/releases/download/v2.5.19/labflow-v2.5.19.exe)
+- Docker 镜像为 `ghcr.io/hotll233/labflow:2.5.19`（`linux/amd64`）。
 
-包版本为 2.5.18.0 / labflow / HotLL；升级前备份数据库、附件和配置。新版本首次启动自动执行分组计费迁移，保留既有账目。见[安装包说明](source/LabFlow-PostgreSQL-v2.5.18/安装包说明.md)。
+包版本为 2.5.19.0 / labflow / HotLL。升级前备份数据库、附件和配置。首次启动自动执行分组步骤迁移，旧批次仍按原步骤续录。见[安装包说明](source/LabFlow-PostgreSQL-v2.5.19/安装包说明.md)。
 
-正式源码 `aa9c8b9523b7ecfcc0b0bf954641c9ced8da1bb4`；Windows 两包及三份交付文件从正式 Release 下载核对，大小及 SHA-256 均一致。GHCR `2.5.18` 与 `latest` 均为 `sha256:1933b5410170f00c86d4351645bbd8377cf16b1959ac519ca09ab26f10a981d1`。前端 329 项、隔离 PostgreSQL 后端 437 项通过（另 4 项既有忽略），旧结构样例迁移保留原金额和入账日。未部署现网，也未执行生产升级、安装/卸载生命周期或容器业务运行。
+正式源码为 `71c7999e58a26029ebc86bffbb24326444173eb7`。取回 Windows 两包及三份正式交付文件，大小和 SHA-256 与 Release 一致。GHCR `2.5.19` 与 `latest` 均为 `sha256:1fab4a52d8226506ebd8ac2797b8934b04a13f3b8621516cea10f030ddb25f15`。前端 330 项、隔离 PostgreSQL 后端 438 项通过（4 项既有忽略）。合成旧库通过升级、重启和旧批次续录，原账金额及日期保留。生产部署、安装卸载生命周期和容器内业务运行未执行。
 
 ## 仓库与发布约定
 
