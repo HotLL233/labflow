@@ -2,13 +2,15 @@
 
 > 更新：2026-12-01。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式应用为 **v2.5.19**，源码位于 `source/LabFlow-PostgreSQL-v2.5.19/`。
-> 正式源码为 `71c7999e58a26029ebc86bffbb24326444173eb7`，注释标签对象为 `4b305428d0465e941a1dad33844cb654343e945f`。
-> 正式 Windows 两包及三份交付文件已取回核对大小及 SHA-256，内嵌版本为 `2.5.19.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.19)
-> GHCR `2.5.19` 与 `latest` 摘要均为 `sha256:1fab4a52d8226506ebd8ac2797b8934b04a13f3b8621516cea10f030ddb25f15`，已核对 `linux/amd64` 及版本和源码标记。
-> 本地 Build/All、前端 330 项、隔离 PostgreSQL 后端 438 项通过（4 项既有忽略）。旧库升级、重启及研发送样 HTTP 续录通过，正式 CI 两渠道通过。生产部署、安装卸载生命周期和容器内业务运行未执行。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/46569014806) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46569014833)
+> 当前正式应用为 **v2.5.20**，源码位于 `source/LabFlow-PostgreSQL-v2.5.20/`。
+> 正式源码为 `2713d57fb557c643fbf0914b810deb84e6610aff`，注释标签对象为 `fed23ff547c68d3c7d6f7436a2b61714a9d9e9c8`。
+> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.20.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.20)
+> GHCR `2.5.20` 与 `latest` 摘要均为 `sha256:1f4138107837e476d589cd69241a7d1df8eb74f1c402032c5d0a697ec0933c4d`，已核对 `linux/amd64` 及版本和源码标记。
+> 本地 Build/All、前端 330 项、隔离 PostgreSQL 后端 440 项通过（4 项既有忽略）。使用 v2.5.19 合成库验证升级、重启、人员导出及备份恢复。正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/46600417148) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46600417307)
 
 ## 本轮交付结论
+
+- v2.5.20 正式交付。工号按文本保存，由系统管理员维护，忽略大小写判重。停用账号和更正后的旧工号仍归原账号，更正入审计。用户导入支持旧模板，缺省工号沿用已有值。人员导出按稳定用户 ID 关联工号，只有自由文本姓名的记录工号留空。原始记录逐条导出，实验室和项目汇总按原维度合并。合成旧库升级前后工作量及金额表核对一致。Windows 备份校验和恢复工具在后台运行，隔离验收实际执行手动备份、数据库维护及恢复。[v2.5.20 安装包说明](source/LabFlow-PostgreSQL-v2.5.20/安装包说明.md)
 
 - v2.5.19 正式交付。保留原录入入口，按处理方式、步骤和实填数量自动建组，续录沿用分组倍率。新批次冻结各组适用步骤，部分完成可确认实际子组，继承进度和对应原始记录。步骤实做数量用于工作量，整批完成后按各组冻结单价和倍率合计入账。旧批次保持原路线与账目。隔离验收覆盖 4 个 50 倍、6 个 100 倍及后续 3＋3、重复请求、批量删除和解除锁定后重录。[v2.5.19 更新说明](source/LabFlow-PostgreSQL-v2.5.19/更新说明.md)
 
