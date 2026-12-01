@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>录入工作量 · LabFlow 整改示例</title>
+<style>
+  .workload-example { --app-primary: #667eea; --app-divider: rgba(0,0,0,.12); --app-muted: rgba(0,0,0,.62); max-width: 600px; margin: 0 auto; font: 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif; }
+  .workload-example *, .workload-example *::before { box-sizing: border-box; }
+  .workload-example [hidden] { display: none !important; }
+  .workload-example .demo-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin-bottom: 8px; }
+  .workload-example .dialog-paper { background: #fff; color: rgba(0,0,0,.87); border-radius: 2px; box-shadow: 0 4px 20px rgba(0,0,0,.12), 0 1px 3px rgba(0,0,0,.08); }
+  .workload-example h1 { margin: 0; padding: 12px 20px; border-bottom: 1px solid var(--app-divider); font-size: 20px; font-weight: 700; }
+  .workload-example .dialog-content { padding: 16px 20px; }
+  .workload-example .source { padding-bottom: 10px; margin: 0 0 16px; border-bottom: 1px solid var(--app-divider); }
+  .workload-example .muted { color: var(--app-muted); font-size: 12px; }
+  .workload-example .source .muted { display: block; }
+  .workload-example .fields { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  .workload-example .field { position: relative; display: block; flex: 0 1 165px; min-width: 0; margin: 4px 0 0; }
+  .workload-example .wide { flex-basis: 240px; }
+  .workload-example .field > span { position: absolute; top: -9px; left: 9px; padding: 0 4px; background: #fff; color: var(--app-muted); font-size: 12px; pointer-events: none; }
+  .workload-example input:not([type=checkbox]), .workload-example select { width: 100%; min-width: 0; height: 40px; padding: 7px 12px; background: transparent; color: inherit; border: 1px solid rgba(0,0,0,.32); border-radius: 2px; font: inherit; }
+  .workload-example :is(input,select):focus-visible { outline: 2px solid var(--app-primary); outline-offset: -1px; }
+  .workload-example fieldset { margin: 12px 0; padding: 0; border: 0; min-width: 0; }
+  .workload-example legend { padding: 0; font-weight: 600; }
+  .workload-example .step-list { display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .workload-example .step-list label, .workload-example .same-set { display: inline-flex; align-items: center; min-height: 36px; cursor: pointer; }
+  .workload-example input[type=checkbox] { accent-color: var(--app-primary); width: 18px; height: 18px; margin: 0 7px 0 0; flex: none; }
+  .workload-example .secondary-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 16px; margin-top: 10px; }
+  .workload-example details { display: contents; }
+  .workload-example summary { cursor: pointer; color: #465ab4; padding: 6px 0; order: 0; }
+  .workload-example .detail-body { flex-basis: 100%; order: 1; border-top: 1px solid var(--app-divider); padding-top: 8px; }
+  .workload-example .detail-body p, .workload-example .hint { margin: 4px 0; }
+  .workload-example .detail-body ul { padding-left: 20px; margin: 4px 0; }
+  .workload-example .dialog-actions { display: flex; justify-content: flex-end; gap: 4px; padding: 10px 20px; border-top: 1px solid var(--app-divider); }
+  .workload-example button { font: inherit; font-weight: 600; min-height: 34px; border: 0; padding: 5px 10px; background: transparent; color: #465ab4; border-radius: 2px; cursor: pointer; }
+  .workload-example .demo-controls button { color: var(--foreground,#465ab4); border: 1px solid currentColor; }
+  .workload-example .demo-controls button[aria-pressed=true] { color: #fff; background: #465ab4; border-color: #465ab4; }
+  .workload-example .contained { background: var(--app-primary); color: #141c3d; box-shadow: 0 2px 4px rgba(0,0,0,.15); padding-inline: 16px; }
+  .workload-example button:disabled { background: #e0e0e0; color: #595959; cursor: default; box-shadow: none; }
+  .workload-example .notice { margin: 0 0 12px; color: #234d32; }
+  .workload-example .error { color: #a51e1e; }
+  @media (max-width: 460px) { .workload-example :is(h1,.dialog-content,.dialog-actions) { padding-inline: 16px; } .workload-example .wide { flex-basis: 100%; } }
+</style>
+<section class="workload-example" id="workload-entry-example">
+  <div class="demo-controls" aria-label="示例场景">
+    <button type="button" data-scene="first" aria-pressed="false">首次录入</button>
+    <button type="button" data-scene="remaining" aria-pressed="false">剩余 6 个</button>
+    <button type="button" data-scene="last" aria-pressed="true">只差步骤 B</button>
+  </div>
+  <div class="dialog-paper" role="region" aria-labelledby="workload-title">
+    <h1 id="workload-title">录入工作量</h1>
+    <form id="example-form">
+      <div class="dialog-content">
+        <p class="source"><strong>批次 RD-DEMO-001</strong> <span id="progress"></span><span class="muted" id="next"></span></p>
+        <p id="result" class="notice" role="status" hidden></p>
+        <div id="entry-fields">
+          <div class="fields">
+            <label id="group-field" class="field wide"><span>处理分组</span><select id="group"></select></label>
+            <label id="route-field" class="field"><span>处理方式</span><select id="route"><option value="ordinary">普通处理</option><option value="special">特殊处理</option></select></label>
+          </div>
+          <fieldset><legend>完成步骤</legend><div id="steps" class="step-list"></div></fieldset>
+          <div class="fields">
+            <label class="field"><span>本次录入数量</span><input id="quantity" aria-describedby="quantity-hint" type="number" min="1" step="1" required></label>
+            <label class="field" id="rate-field"><span>金额倍率</span><input id="rate" type="number" min="0" step="any" required></label>
+          </div>
+          <p class="hint muted" id="quantity-hint"></p>
+          <label class="same-set" id="same-field" hidden><input id="same-set" type="checkbox">已核对：这次勾选的步骤对应同一批实际处理的样品</label>
+          <p id="form-error" class="hint error" role="alert" hidden></p>
+        </div>
+        <div class="secondary-actions">
+          <details><summary>批次详情</summary><div class="detail-body"><p class="muted">计量方法：示例方法 · 仪器：示例仪器</p><ul id="detail-list"></ul><p id="billing" class="muted"></p><p>历次录入</p><ul id="history"></ul></div></details>
+          <details id="more"><summary>更多操作</summary><div class="detail-body"><p class="muted">日期时间、备注按需编辑；返工、拆并组、倍率更正和解除方法锁定沿用原有入口及权限。本示例不执行这些操作。</p></div></details>
+        </div>
+      </div>
+      <div class="dialog-actions"><button type="button" id="cancel">取消</button><button class="contained" id="save" type="submit">确认录入</button></div>
+    </form>
+  </div>
+</section>
+<script>
+  (() => {
+    const root = document.getElementById('workload-entry-example');
+    const get = id => root.querySelector('#' + id);
+    const routes = { ordinary: { name: '普通处理', required: ['A', 'C'], rate: 50 }, special: { name: '特殊处理', required: ['A', 'B', 'C'], rate: 100 } };
+    const total = 10;
+    const group = get('group');
+    const route = get('route');
+    const quantity = get('quantity');
+    const rate = get('rate');
+    const steps = get('steps');
+    const entry = get('entry-fields');
+    const error = get('form-error');
+    const result = get('result');
+    const confirmSet = get('same-set');
+    let groups, history, sequence;
+    const missing = item => routes[item.route].required.filter(step => !item.done.includes(step));
+    const name = item => `${routes[item.route].name}（第 ${item.id} 组）`;
+    const unallocated = () => total - groups.reduce((sum, item) => sum + item.quantity, 0);
+    const selectedGroup = () => groups.find(item => String(item.id) === group.value);
+    const announce = message => { result.textContent = message; result.hidden = !message; };
+    const list = (id, items) => get(id).replaceChildren(...items.map(text => Object.assign(document.createElement('li'), { textContent: text })));
+    const addGroup = (routeKey, count, multiplier, done) => ({ id: ++sequence, route: routeKey, quantity: count, rate: multiplier, done });
+
+    function render(preferred) {
+      const pending = groups.filter(item => missing(item).length);
+      const remaining = unallocated();
+      const completed = groups.reduce((sum, item) => sum + (missing(item).length ? 0 : item.quantity), 0);
+      const next = pending.map(item => `${name(item)}还差 ${missing(item).join('、')}`);
+      if (remaining) next.push(`${remaining} 个待指定处理方式`);
+      get('progress').textContent = ` · 已完成 ${completed}/${total}`;
+      get('next').textContent = next.length === 1 ? next[0] : next.length ? `${pending.length} 个待续录组${remaining ? ` · ${remaining} 个待指定处理方式` : ''}` : '整批已完成';
+      list('detail-list', [...groups.map(item => `${name(item)} · ${item.quantity} 个 × ${item.rate} 倍 · ${['A','B','C'].map(step => `${step} ${!routes[item.route].required.includes(step) ? '不适用' : item.done.includes(step) ? '已完成' : '待完成'}`).join(' / ')}`), ...(remaining ? [`${remaining} 个尚未分配`] : [])]);
+      list('history', history.length ? history : ['暂无录入']);
+      get('billing').textContent = completed === total ? '整批完成，可按各组数量、冻结单价和倍率统一结算；不按步骤计费。' : '整批尚未完成，正常费用暂不入账。';
+      group.replaceChildren(...pending.map(item => new Option(`${name(item)} · ${item.quantity} 个`, item.id)), ...(remaining ? [new Option(`剩余未分配样品 · ${remaining} 个`, 'new')] : []));
+      if ([...group.options].some(option => option.value === preferred)) group.value = preferred;
+      entry.hidden = !group.options.length;
+      get('save').disabled = entry.hidden;
+      get('cancel').textContent = entry.hidden ? '关闭' : '取消';
+      get('group-field').hidden = group.options.length < 2;
+      group.disabled = group.options.length < 2;
+      if (!entry.hidden) renderFields();
+    }
+
+    function renderFields() {
+      const item = selectedGroup();
+      const available = item ? missing(item) : routes[route.value].required;
+      const limit = item ? item.quantity : unallocated();
+      get('route-field').hidden = Boolean(item);
+      get('rate-field').hidden = Boolean(item);
+      rate.disabled = Boolean(item);
+      rate.value = item ? item.rate : routes[route.value].rate;
+      quantity.max = limit;
+      quantity.value = limit;
+      steps.replaceChildren(...available.map(step => {
+        const label = document.createElement('label');
+        const input = Object.assign(document.createElement('input'), { type: 'checkbox', value: step, checked: available.length === 1 });
+        label.append(input, `步骤 ${step}`);
+        return label;
+      }));
+      updateQuantity();
+    }
+
+    function updateQuantity() {
+      const item = selectedGroup();
+      get('quantity-hint').textContent = `最多可录 ${quantity.max} 个${item ? ' · 沿用本组倍率' : ''}`;
+      get('same-field').hidden = !(Number(quantity.value) > 0 && (Number(quantity.value) < Number(quantity.max) || steps.querySelectorAll(':checked').length > 1));
+      confirmSet.checked = false;
+      error.hidden = true;
+    }
+
+    function load(scene) {
+      sequence = 0;
+      groups = [];
+      history = [];
+      route.value = scene === 'remaining' ? 'special' : 'ordinary';
+      if (scene !== 'first') {
+        groups.push(addGroup('ordinary', 4, 50, scene === 'last' ? ['A','C'] : ['A']));
+        history.push('普通处理：步骤 A · 4 个');
+      }
+      if (scene === 'last') {
+        groups.push(addGroup('special', 6, 100, ['A','C']));
+        history.push('普通处理：步骤 C · 4 个', '特殊处理：步骤 A、C · 6 个');
+      }
+      root.querySelector('.dialog-paper').hidden = false;
+      root.querySelectorAll('details').forEach(detail => { detail.open = false; });
+      root.querySelectorAll('[data-scene]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scene === scene)));
+      announce('');
+      render(scene === 'remaining' ? 'new' : undefined);
+    }
+
+    get('example-form').addEventListener('submit', event => {
+      event.preventDefault();
+      if (entry.hidden) return;
+      const checked = [...steps.querySelectorAll(':checked')].map(input => input.value);
+      const message = !checked.length ? '请选择本次实际完成的步骤。' : !get('same-field').hidden && !confirmSet.checked ? '请先核对本次实际处理的是同一批样品。' : '';
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) return;
+      const count = Number(quantity.value);
+      const item = selectedGroup();
+      const routeKey = item?.route ?? route.value;
+      if (!item) groups.push(addGroup(routeKey, count, Number(rate.value), checked));
+      else if (count === item.quantity) item.done.push(...checked);
+      else {
+        item.quantity -= count;
+        groups.push(addGroup(routeKey, count, item.rate, [...item.done, ...checked]));
+      }
+      history.push(`${routes[routeKey].name}：步骤 ${checked.join('、')} · ${count} 个`);
+      announce(`已模拟录入：步骤 ${checked.join('、')} · ${count} 个`);
+      render(item ? String(item.id) : unallocated() ? 'new' : undefined);
+    });
+
+    group.addEventListener('change', renderFields);
+    route.addEventListener('change', renderFields);
+    quantity.addEventListener('input', updateQuantity);
+    steps.addEventListener('change', updateQuantity);
+    confirmSet.addEventListener('change', () => { error.hidden = true; });
+    get('cancel').addEventListener('click', () => { root.querySelector('.dialog-paper').hidden = true; root.querySelector('[aria-pressed=true]').focus(); });
+    root.querySelectorAll('[data-scene]').forEach(button => button.addEventListener('click', () => load(button.dataset.scene)));
+    load('last');
+  })();
+</script>
+</html>
