@@ -128,4 +128,5 @@ v2.5.17,LabFlow-PostgreSQL-v2.5.17,True,True,published,钉钉通知单次配置�
 v2.5.18,LabFlow-PostgreSQL-v2.5.18,True,True,published,分步处理组倍率与检测人记录编辑；Windows 两包和 GHCR 已核验；未部署现网
 v2.5.19,LabFlow-PostgreSQL-v2.5.19,True,True,published,自动分组和按处理方式录步骤。Windows 两包和 GHCR 已核验。合成旧库试升级及原批次续录通过
 v2.5.20,LabFlow-PostgreSQL-v2.5.20,True,True,published,用户工号和人员导出。修复 Windows 备份校验弹窗。Windows 两包和 GHCR 已核验。合成旧库升级和备份恢复通过
-v2.5.23,LabFlow-PostgreSQL-v2.5.23,True,True,current-official,人员反馈接入用户管理与主数据。相关统计导出补齐高项。包含 v2.5.21 和 v2.5.22 的功能。Windows 两包及 GHCR 已核验
+v2.5.23,LabFlow-PostgreSQL-v2.5.23,True,True,published,人员反馈接入用户管理与主数据。相关统计导出补齐高项。包含 v2.5.21 和 v2.5.22 的功能。Windows 两包及 GHCR 已核验
+v2.5.26,LabFlow-PostgreSQL-v2.5.26,True,True,current-official,人员通知采用年月日加每日流水。审批只更新独立项目及人员汇总表。包含手填新人员项目方法和跨实验室调动修复。Windows 两包及 GHCR 已核验

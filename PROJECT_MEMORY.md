@@ -2,15 +2,15 @@
 
 > 更新：2026-12-02。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前已核验的正式交付为 **v2.5.23**。**v2.5.26** 已通过本地预验收，待两渠道正式交付。
-> 正式源码为 `54ea7a27b193da55b444dbbb7abd5132548e62a4`，注释标签对象为 `176ff8ac6b799998adae7b98e6f5fab908a78039`。
-> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.23.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.23)
-> GHCR `2.5.23` 与 `latest` 摘要均为 `sha256:2cf073d9b19d45f1ecf0721c5d673a23248485cd03b5147a2f58bcc66e99d38e`，已核对 `linux/amd64` 及版本和源码标记。
-> 本地 Build/All、332 项前端测试和 19 项隔离 PostgreSQL 定向测试通过。本地预验双包与正式产物分别留存。正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/46801351039) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46801351084)
+> 当前正式交付为 **v2.5.26**。
+> 正式源码为 `3e575efa0e094535188e8e54141bd1ef791166fe`，注释标签对象为 `c1ba7ffa66fbbeb35f8f957a666b3abe90f3b780`。
+> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.26.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.26)
+> GHCR `2.5.26` 与 `latest` 摘要均为 `sha256:b088f7b89ff830858ac6eeee49bb348f86795622c47effc3dbb6ad8edea2d72b`，已核对 `linux/amd64` 及版本和源码标记。
+> 本地 Build/All、334 项前端测试和 23 项人员模块隔离定向测试通过。正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/46824023263) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46824023312)
 
 ## 本轮交付结论
 
-- v2.5.26 本地预验收。人员通知改为北京时间提交日加流水（如 `20261202-001`），历史编号继续用于直达链接、调出关联及修订。审批的业务写入限于独立《项目及人员汇总表》。Build/All、334 项前端测试和 23 项人员模块隔离定向测试通过，Windows 本地两包已核对 `2.5.26.0` 和 SHA-256。[v2.5.26 安装包说明](source/LabFlow-PostgreSQL-v2.5.26/安装包说明.md)
+- v2.5.26 正式交付。人员通知改为北京时间提交日加流水（如 `20261202-001`），历史编号继续用于直达链接、调出关联及修订。审批的业务写入限于独立《项目及人员汇总表》。Git 推送遇到连接重置，核对 Git 对象后经 GitHub API 快进主线并发布新标签。取回并校验了正式 Windows 安装包、三份交付文件和 GHCR 镜像摘要。现场升级、浏览器验收、全量后端测试、容器运行和真实群投递记为 `not_run`。[v2.5.26 安装包说明](source/LabFlow-PostgreSQL-v2.5.26/安装包说明.md)
 
 - v2.5.25 本地热更新。新人员通知采用四组短号，台账内检查重号。历史通知和修订重提按原编号定位。Build/All、334 项前端测试和 19 项人员模块定向测试通过，Windows 两包版本与 SHA-256 已核验。[v2.5.25 安装包说明](source/LabFlow-PostgreSQL-v2.5.25/安装包说明.md)
 
