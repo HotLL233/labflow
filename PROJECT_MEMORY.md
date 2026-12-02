@@ -2,15 +2,15 @@
 
 > 更新：2026-12-02。唯一现行长期记忆；历史原文用于追溯。
 >
-> 本仓库已核验的 GitHub 正式交付为 **v2.5.20**；本次修复以用户确认在用的 **v2.5.21** 为开发基线。
-> 正式源码为 `2713d57fb557c643fbf0914b810deb84e6610aff`，注释标签对象为 `fed23ff547c68d3c7d6f7436a2b61714a9d9e9c8`。
-> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.20.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.20)
-> GHCR `2.5.20` 与 `latest` 摘要均为 `sha256:1f4138107837e476d589cd69241a7d1df8eb74f1c402032c5d0a697ec0933c4d`，已核对 `linux/amd64` 及版本和源码标记。
-> 本地 Build/All、前端 330 项、隔离 PostgreSQL 后端 440 项通过（4 项既有忽略）。使用 v2.5.19 合成库验证升级、重启、人员导出及备份恢复。正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/46600417148) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46600417307)
+> 当前正式交付为 **v2.5.23**，开发基线为用户在用的 **v2.5.21**。
+> 正式源码为 `54ea7a27b193da55b444dbbb7abd5132548e62a4`，注释标签对象为 `176ff8ac6b799998adae7b98e6f5fab908a78039`。
+> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.23.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.23)
+> GHCR `2.5.23` 与 `latest` 摘要均为 `sha256:2cf073d9b19d45f1ecf0721c5d673a23248485cd03b5147a2f58bcc66e99d38e`，已核对 `linux/amd64` 及版本和源码标记。
+> 本地 Build/All、332 项前端测试和 19 项隔离 PostgreSQL 定向测试通过。本地预验双包与正式产物分别留存。正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/46801351039) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46801351084)
 
 ## 本轮交付结论
 
-- v2.5.23 待正式交付：沿用 v2.5.21 基线并承接 v2.5.22；人员反馈候选接入用户、角色、实验室、项目和方法主数据，不反写权限或业务主数据。分析检测、研发送样和工作量报表补齐高项，同组去重并列、不改变数量和金额。定向前端 20 项、隔离后端 19 项、生产静态构建和版本检查通过。[v2.5.23 更新说明](source/LabFlow-PostgreSQL-v2.5.23/更新说明.md)
+- v2.5.23 正式交付。人员反馈候选接入用户、角色、实验室、项目和方法主数据。分析检测、研发送样和工作量报表补齐高项，同组去重并列。继承 v2.5.21 工号申请迁移和 v2.5.22 权限候选刷新。Windows 两包、GitHub Release 和 GHCR 已核验。本轮现场升级、整套后端测试、容器运行和真实群投递记为 `not_run`。[v2.5.23 安装包说明](source/LabFlow-PostgreSQL-v2.5.23/安装包说明.md)
 
 - v2.5.22 本地开发：从 v2.5.21 修复人员变动反馈的权限、实验室与项目选项同步。失效选择清除并提示，保留有效草稿；项目仍来自独立汇总，保留原审批与服务端校验。定向前端 19 项、生产静态构建和版本检查通过。未独立发布，已并入 v2.5.23。
 
