@@ -1,7 +1,9 @@
 # labflow
 
-当前正式应用版本为 **v2.5.20**，业务源码位于 `source/LabFlow-PostgreSQL-v2.5.20/`。
+本仓库已核验的 GitHub 正式交付为 **v2.5.20**，业务源码位于 `source/LabFlow-PostgreSQL-v2.5.20/`。
 用户管理支持维护和导入独立工号。人员导出附工号，人员汇总按账号区分同名人员。Windows 备份校验在后台运行。[更新说明](source/LabFlow-PostgreSQL-v2.5.20/更新说明.md)
+
+**v2.5.23** 待正式交付，包含 v2.5.21 的工号独立编辑、个人工号申请和展示，以及 v2.5.22 的人员反馈候选刷新。人员反馈接入用户管理与主数据管理，相关统计导出补齐「高项」。[更新说明](source/LabFlow-PostgreSQL-v2.5.23/更新说明.md)
 
 统一登录采用默认关闭的 Keycloak 试点，按账号绑定。只读工作量 API 支持限定数据读取范围。[统一登录试点](source/LabFlow-PostgreSQL-v2.5.20/docs/统一登录试点.md) · [工作量 API 接入](source/LabFlow-PostgreSQL-v2.5.20/docs/工作量API接入.md)
 
