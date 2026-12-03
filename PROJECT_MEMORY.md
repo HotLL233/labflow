@@ -2,15 +2,15 @@
 
 > 更新：2026-12-03。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式交付为 **v2.5.29**。
-> 正式源码为 `131d02d6312f9bf4171a8a421ed10248bc3aa004`，注释标签对象为 `377c0f2593e797f7c7c01f46e050cd4031afc9ca`。
-> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.29.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.29)
-> GHCR `2.5.29` 与 `latest` 摘要均为 `sha256:4307a1cf19f291ba02e9fe7496e522efeb914b80ad1cbfed0bb575a234f5cd03`，已核对 `linux/amd64` 及版本和源码标记。
-> 本地版本、Rust 格式和静态资源检查通过，复用既有两端隔离联调；正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47018422850) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47018422756)
+> 当前正式交付为 **v2.5.34**。
+> 正式源码为 `f2358620e55f5c2f03aeb83a23f1ccfc619708d2`，注释标签对象为 `7c3c9d80096794f9d95c2616c0f05dcd2de19d4d`。
+> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.34.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.34)
+> GHCR `2.5.34` 与 `latest` 摘要均为 `sha256:56920cf7d18f432aa037379a3af83ac64d0d5bed196caab32d868561c3edee62`，已核对 `linux/amd64` 及版本和源码标记。
+> 30 项隔离 PostgreSQL 定向测试及 HengXi 本机联调通过，正式 CI 两渠道通过。全量后端回归、现场升级和容器运行未执行。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47106561024) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47106561005)
 
 ## 本轮交付结论
 
-- v2.5.34 待交付，未部署：接续 v2.5.33，新增标准 `testing-receivables` 快照与分析检测报表 API。复用金额报表的普通单价快照、倍率和有效分步计费；应收按明细四舍五入为分，不混入辅助工作、实收或已有工作量。新增数据读取需单独授权，既有工作量令牌权限不变，无迁移。版本、前端生产构建与静态校验、30 项隔离 PostgreSQL 定向测试通过。HengXi 1.2.0 实际同步读取代码通过本机 HTTP 验证：应收 203 条、581500 分与项目金额报表相符；工作量 201 条，两项各两页，保留工号前导零。未修改运营端代码或数据库。[接入说明](source/LabFlow-PostgreSQL-v2.5.34/docs/工作量API接入.md)
+- v2.5.34 正式交付，未预传至生产或部署：接续 v2.5.33，新增标准 `testing-receivables` 快照与分析检测报表 API。复用金额报表的普通单价快照、倍率和有效分步计费；应收按明细四舍五入为分，不混入辅助工作、实收或已有工作量。新增数据读取需单独授权，既有工作量令牌权限不变，无迁移。版本、前端生产构建与静态校验、30 项隔离 PostgreSQL 定向测试通过。HengXi 1.2.0 实际同步读取代码通过本机 HTTP 验证：应收 203 条、581500 分与项目金额报表相符；工作量 201 条，两项各两页，保留工号前导零。未修改运营端代码或数据库。[接入说明](source/LabFlow-PostgreSQL-v2.5.34/docs/工作量API接入.md)
 
 - v2.5.33 本地开发（未单独打包、发布或部署）：以 v2.5.29 为业务基线，保留 v2.5.32 Windows 更新修复。通知配置管理员可删除规则和渠道；渠道被任何规则引用时禁止删除，未删除历史通知与发送记录。配置删除与审计同一事务，无新增数据库迁移。版本一致性、前端生产构建与静态资源校验、6 项页面测试及隔离 PostgreSQL 权限、引用、审计回滚与历史保留测试已通过；功能并入 v2.5.34。
 
