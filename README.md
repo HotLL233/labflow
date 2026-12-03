@@ -1,13 +1,11 @@
 # labflow
 
-当前正式交付版本为 **v2.5.28**，业务源码位于 `source/LabFlow-PostgreSQL-v2.5.28/`。
-本版新增 Windows 网页在线更新。首次手动升级并注册更新任务后，后续正式热更新包通过 SFTP 预传至 `D:\gx`，校验入库后由系统管理员在网页发起安装。[更新说明](source/LabFlow-PostgreSQL-v2.5.28/更新说明.md) · [SFTP 交接](docs/Windows-SFTP预传部署交接.md)
-
-待交付的 **v2.5.29** 支持配置更新源，默认本地预传优先、官方 GitHub 兜底。工作量 API 改为泰邦检测（HengXi 1.2.0）标准接口，输出人员工号；旧令牌须轮换。[更新源配置](source/LabFlow-PostgreSQL-v2.5.29/安装包说明.md) · [运营端接入](source/LabFlow-PostgreSQL-v2.5.29/docs/工作量API接入.md)
+当前正式交付版本为 **v2.5.29**，业务源码位于 `source/LabFlow-PostgreSQL-v2.5.29/`。
+本版支持配置 Windows 在线更新源，默认本地预传优先、官方 GitHub 兜底。工作量 API 改为泰邦检测（HengXi 1.2.0）标准接口，输出人员工号；旧地址和令牌须替换。[更新说明](source/LabFlow-PostgreSQL-v2.5.29/更新说明.md) · [SFTP 交接](docs/Windows-SFTP预传部署交接.md)
 
 人员变动通知按北京时间生成每日流水编号，涉及汇总的审批只更新独立《项目及人员汇总表》。工号支持管理员独立维护及个人申请，人员导出附工号，相关统计导出含「高项」。
 
-统一登录采用默认关闭的 Keycloak 试点，按账号绑定。只读工作量 API 支持限定数据读取范围。[统一登录试点](source/LabFlow-PostgreSQL-v2.5.28/docs/统一登录试点.md) · [工作量 API 接入](source/LabFlow-PostgreSQL-v2.5.28/docs/工作量API接入.md)
+统一登录采用默认关闭的 Keycloak 试点，按账号绑定。只读工作量 API 支持限定数据读取范围。[统一登录试点](source/LabFlow-PostgreSQL-v2.5.29/docs/统一登录试点.md) · [工作量 API 接入](source/LabFlow-PostgreSQL-v2.5.29/docs/工作量API接入.md)
 
 ## 开始开发
 
@@ -21,7 +19,7 @@
 $projectRoot = Read-Host '输入实际项目目录'
 git clone --branch main --filter=blob:none --sparse https://github.com/HotLL233/labflow.git $projectRoot
 Set-Location -LiteralPath $projectRoot
-git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2.5.28
+git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2.5.29
 ```
 
 根 README、PROJECT_MEMORY、AGENTS 自动保留。版本目录以当时根 README 为准，不能把目录最大值当正式版。
@@ -29,7 +27,7 @@ git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2
 
 ```powershell
 git sparse-checkout add build-resources
-pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-PostgreSQL-v2.5.28 -InstallDependencies
+pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-PostgreSQL-v2.5.29 -InstallDependencies
 ```
 
 开发环境：Git、PowerShell 7、Node.js 24、Rust stable MSVC/C++ Build Tools；Windows本地出包需要 Inno Setup 6。
@@ -38,14 +36,14 @@ pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-
 
 ## 下载正式软件
 
-- [v2.5.28 Release 及校验文件](https://github.com/HotLL233/labflow/releases/tag/v2.5.28)
-- [已有完整服务器安装的热更新包](https://github.com/HotLL233/labflow/releases/download/v2.5.28/labflow-v2.5.28-hotupdate.exe)
-- [首次安装完整包](https://github.com/HotLL233/labflow/releases/download/v2.5.28/labflow-v2.5.28.exe)
-- Docker 镜像为 `ghcr.io/hotll233/labflow:2.5.28`（`linux/amd64`）。
+- [v2.5.29 Release 及校验文件](https://github.com/HotLL233/labflow/releases/tag/v2.5.29)
+- [已有完整服务器安装的热更新包](https://github.com/HotLL233/labflow/releases/download/v2.5.29/labflow-v2.5.29-hotupdate.exe)
+- [首次安装完整包](https://github.com/HotLL233/labflow/releases/download/v2.5.29/labflow-v2.5.29.exe)
+- Docker 镜像为 `ghcr.io/hotll233/labflow:2.5.29`（`linux/amd64`）。
 
-升级前备份数据库、附件、人员变动台账和配置。[安装包说明](source/LabFlow-PostgreSQL-v2.5.28/安装包说明.md)
+升级前备份数据库、附件、人员变动台账和配置。已接入运营软件的用户，升级后须在原配置上轮换令牌，并在运营端同时更换地址与令牌。[安装包说明](source/LabFlow-PostgreSQL-v2.5.29/安装包说明.md)
 
-正式源码为 `646411401f2fdf2297649530aedf7c96406b4315`。Windows 两包及三份交付文件已取回核验，两包内嵌版本均为 `2.5.28.0`。GHCR `2.5.28` 与 `latest` 的摘要均为 `sha256:b6f3000d381fd9aeeb58609384e4e67fa45f227f82f477e2210d26ef63b68b3c`。本地 Build/All、334 项前端测试和 2 项在线更新单元测试通过。
+正式源码为 `131d02d6312f9bf4171a8a421ed10248bc3aa004`。Windows 两包及三份交付文件已取回核验，两包内嵌版本均为 `2.5.29.0`。GHCR `2.5.29` 与 `latest` 的摘要均为 `sha256:4307a1cf19f291ba02e9fe7496e522efeb914b80ad1cbfed0bb575a234f5cd03`。使用既有定向联调与正式 CI 构建检查，未部署现网。
 
 ## 仓库与发布约定
 

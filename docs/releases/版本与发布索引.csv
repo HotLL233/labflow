@@ -131,4 +131,5 @@ v2.5.20,LabFlow-PostgreSQL-v2.5.20,True,True,published,用户工号和人员导�
 v2.5.23,LabFlow-PostgreSQL-v2.5.23,True,True,published,人员反馈接入用户管理与主数据。相关统计导出补齐高项。包含 v2.5.21 和 v2.5.22 的功能。Windows 两包及 GHCR 已核验
 v2.5.26,LabFlow-PostgreSQL-v2.5.26,True,True,published,人员通知采用年月日加每日流水。审批只更新独立项目及人员汇总表。包含手填新人员项目方法和跨实验室调动修复。Windows 两包及 GHCR 已核验
 v2.5.27,LabFlow-PostgreSQL-v2.5.27,True,False,docker-only,GHCR 发布成功；Windows Rust 格式检查失败。保留标签；在线更新由 v2.5.28 完成正式交付
-v2.5.28,LabFlow-PostgreSQL-v2.5.28,True,True,current-official,Windows 网页在线更新。正式两包及 GHCR 已核验；热更新包已传生产收件目录并取回校验；未入库或安装
+v2.5.28,LabFlow-PostgreSQL-v2.5.28,True,True,published,Windows 网页在线更新。正式两包及 GHCR 已核验；热更新包已传生产收件目录并取回校验；未入库或安装
+v2.5.29,LabFlow-PostgreSQL-v2.5.29,True,True,current-official,工作量 API 兼容 HengXi 并输出工号；旧地址和令牌停用。在线更新默认本地优先和 GitHub 兜底。Windows 两包及 GHCR 已核验；未部署现网

@@ -2,17 +2,17 @@
 
 > 更新：2026-12-03。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式交付为 **v2.5.28**。
-> 正式源码为 `646411401f2fdf2297649530aedf7c96406b4315`，注释标签对象为 `8075d288c90f541a8f325ed80529de618bd0d70e`。
-> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.28.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.28)
-> GHCR `2.5.28` 与 `latest` 摘要均为 `sha256:b6f3000d381fd9aeeb58609384e4e67fa45f227f82f477e2210d26ef63b68b3c`，已核对 `linux/amd64` 及版本和源码标记。
-> 本地 Build/All、334 项前端测试和 2 项在线更新单元测试通过。正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47005329179) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47005329313)
+> 当前正式交付为 **v2.5.29**。
+> 正式源码为 `131d02d6312f9bf4171a8a421ed10248bc3aa004`，注释标签对象为 `377c0f2593e797f7c7c01f46e050cd4031afc9ca`。
+> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.29.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.29)
+> GHCR `2.5.29` 与 `latest` 摘要均为 `sha256:4307a1cf19f291ba02e9fe7496e522efeb914b80ad1cbfed0bb575a234f5cd03`，已核对 `linux/amd64` 及版本和源码标记。
+> 本地版本、Rust 格式和静态资源检查通过，复用既有两端隔离联调；正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47018422850) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47018422756)
 
 ## 本轮交付结论
 
-- v2.5.29 待交付：工作量 API 直接兼容泰邦检测（HengXi 1.2.0）的 `employee-workload`。保留授权月份、部门和工作类别，新令牌输出实际工作者的工号；旧令牌不再使用，可在原配置上轮换。4 项后端定向测试、前端构建及实际两端隔离联调通过：两个月 203 条、工作量 503.8235、工号前导零保留，缺工号时运营端保留上次结果。内置浏览器手动同步通过。[运营端接入](source/LabFlow-PostgreSQL-v2.5.29/docs/工作量API接入.md)
+- v2.5.29 正式交付：工作量 API 直接兼容泰邦检测（HengXi 1.2.0）的 `employee-workload`。保留授权月份、部门和工作类别，输出实际工作者的工号；旧地址和令牌停用，可在原配置上轮换。4 项后端定向测试、前端构建及实际两端隔离联调通过：两个月 203 条、工作量 503.8235、工号前导零保留，缺工号时运营端保留上次结果。内置浏览器手动同步通过。[运营端接入](source/LabFlow-PostgreSQL-v2.5.29/docs/工作量API接入.md)
 
-- v2.5.29 待交付：Windows 在线更新新增 `online_update_source`，默认为本地优先、GitHub 兜底，也可选仅本地或仅 GitHub。三种模式均核对官方发布元数据，SYSTEM 任务在停服务前自动准备与校验更新包。保留首次启用条件和原有更新目录。4 项在线更新定向测试、Windows 后端开发构建、前端生产构建及静态校验、Windows PowerShell 5.1 助手拒绝已变更配置的隔离验证通过。未部署或执行实际在线升级。[配置和使用方法](source/LabFlow-PostgreSQL-v2.5.29/安装包说明.md)
+- v2.5.29 的 Windows 在线更新新增 `online_update_source`，默认为本地优先、GitHub 兜底，也可选仅本地或仅 GitHub。三种模式均核对官方发布元数据，SYSTEM 任务在停服务前自动准备与校验更新包。保留首次启用条件和原有更新目录。既有 4 项在线更新定向测试及 PowerShell 5.1 配置变更拒绝检查通过。全量后端、容器运行和现场升级为 `not_run`，未上传生产。[配置和使用方法](source/LabFlow-PostgreSQL-v2.5.29/安装包说明.md)
 
 - v2.5.28 正式交付。新增 Windows 网页在线更新：管理员确认目标版本并重新验证密码；SYSTEM 任务再次校验正式包、备份、静默安装并检查应用与 PostgreSQL 就绪。首次启用需手动安装并注册任务。正式热更新包已传至生产 `D:\gx\sftp\inbox`，取回后与 Release 的大小和 SHA-256 一致。未执行 `verified` 入库、现场安装、重启或数据库变更；浏览器、全量后端和容器运行记为 `not_run`。[v2.5.28 安装包说明](source/LabFlow-PostgreSQL-v2.5.28/安装包说明.md)
 
