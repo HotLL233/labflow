@@ -57,7 +57,7 @@ if (!(Test-Path -LiteralPath $keyPath) -and !(Test-Path -LiteralPath "$keyPath.p
 Get-Content -LiteralPath "$keyPath.pub"
 ```
 
-服务端启用账号后，在存有正式 `labflow-v2.5.27-hotupdate.exe` 的本地目录运行。沿用管理员已核验的主机地址和端口；若此客户端没有对应的主机密钥记录，先独立核验指纹，不关闭主机密钥检查。
+服务端启用账号后，在存有正式热更新包的本地目录运行。下文以 `labflow-v2.5.28-hotupdate.exe` 为例。沿用管理员已核验的主机地址和端口；若此客户端没有对应的主机密钥记录，先独立核验指纹，不关闭主机密钥检查。
 
 ```powershell
 $server = Read-Host '现有 SSH 主机名或 IP'
@@ -69,29 +69,29 @@ sftp.exe -P $port -i $keyPath -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes
 
 ```text
 cd /inbox
-put labflow-v2.5.27-hotupdate.exe labflow-v2.5.27-hotupdate.exe.part
-rename labflow-v2.5.27-hotupdate.exe.part labflow-v2.5.27-hotupdate.exe
+put labflow-v2.5.28-hotupdate.exe labflow-v2.5.28-hotupdate.exe.part
+rename labflow-v2.5.28-hotupdate.exe.part labflow-v2.5.28-hotupdate.exe
 bye
 ```
 
 ## 5. 在服务器核验并标记就绪
 
-首包使用 [LabFlow v2.5.27 正式 Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.27) 的 Windows 热更新包。正式文件名、大小和 SHA-256 以该 Release 的 `manifest.json`、`SHA256SUMS` 和 GitHub 资产元数据为准；不要沿用历史版本的校验值。
+以目标版本的 GitHub Release `manifest.json`、`SHA256SUMS` 和资产元数据核对文件名、大小和 SHA-256。以下为 v2.5.28 的示例。[LabFlow v2.5.28 Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.28)
 
 | 项目 | 正式值 |
 | --- | --- |
-| 文件名 | `labflow-v2.5.27-hotupdate.exe` |
-| 大小（字节） | 以 v2.5.27 Release `manifest.json` 为准 |
-| SHA-256 | 以 v2.5.27 Release `SHA256SUMS` 为准 |
+| 文件名 | `labflow-v2.5.28-hotupdate.exe` |
+| 大小（字节） | 以 v2.5.28 Release `manifest.json` 为准 |
+| SHA-256 | 以 v2.5.28 Release `SHA256SUMS` 为准 |
 
 1. 用部署主机的管理员身份验收。只接受 `inbox` 内已传完的指定文件名，忽略 `.part`；不跟随链接或重解析点，不接受上传者指定的路径。若官方元数据取不到、与上表不符，或文件异常，暂停入库，不自行放宽校验。
-2. 将文件内容复制到 `verified` 里的**新临时文件**，如 `D:\gx\verified\labflow-v2.5.27-hotupdate.exe.checking`，使用受保护目录的权限。不要直接移动收件文件、继承上传方的文件权限，或采用上传方提供的校验值。
-3. 对这份受保护副本校验字节数和 `Get-FileHash -Algorithm SHA256` 的结果。两项都一致才在同目录改名为 `D:\gx\verified\labflow-v2.5.27-hotupdate.exe`；不一致不入库。同版正式包已存在时校验后复用，不覆盖。
+2. 将文件内容复制到 `verified` 里的**新临时文件**，如 `D:\gx\verified\labflow-v2.5.28-hotupdate.exe.checking`，使用受保护目录的权限。不要直接移动收件文件、继承上传方的文件权限，或采用上传方提供的校验值。
+3. 对这份受保护副本校验字节数和 `Get-FileHash -Algorithm SHA256` 的结果。两项都一致才在同目录改名为 `D:\gx\verified\labflow-v2.5.28-hotupdate.exe`。同版正式包已存在时校验后复用。
 
 ### 验收回报
 
 - 原管理员 SSH 仍可用；专用账号凭密钥可进 `/inbox`，不能获得 shell、执行远程命令、转发端口、写隔离根或访问隔离目录外的文件。
-- 正式包已位于 `D:\gx\verified\labflow-v2.5.26-hotupdate.exe`，回报大小、SHA-256 和就绪状态。这只表示**包已就绪**，不是升级成功。
+- 回报正式包在 `D:\gx\verified` 的文件名、大小、SHA-256 和就绪状态。
 - 回报 LabFlow 仍在原版本运行，未执行安装、未重启应用、未改数据库。未进行或失败的验收项据实列出，不把待传包报成已就绪。
 
-v2.5.27 起网页已接入在线更新入口。网页只读取 `verified` 包状态，由个人系统管理员确认固定版本后写入单个安装请求。SYSTEM 更新任务安装前重新校验、备份业务数据，不接收网页传来的路径、命令或下载地址，网页进程和应用均不持有 SSH 私钥。首次启用请使用安装包内的 `maintenance\register-online-update-task.ps1` 注册任务，并按 v2.5.27 安装包说明设置 `online_update_root = "D:/gx"`。
+v2.5.28 增加网页在线更新入口。已部署旧版的主机应先备份并手动安装首次更新包，再配置 `online_update_root = "D:/gx"` 和注册 SYSTEM 更新任务。后续版本可由管理员校验入库后从网页发起安装，SYSTEM 任务会再次校验并备份业务数据。[v2.5.28 安装包说明](../source/LabFlow-PostgreSQL-v2.5.28/安装包说明.md)
