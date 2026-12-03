@@ -10,6 +10,10 @@
 
 ## 本轮交付结论
 
+- v2.5.29 待交付：工作量 API 直接兼容泰邦检测（HengXi 1.2.0）的 `employee-workload`。保留授权月份、部门和工作类别，新令牌输出实际工作者的工号；旧令牌不再使用，可在原配置上轮换。4 项后端定向测试、前端构建及实际两端隔离联调通过：两个月 203 条、工作量 503.8235、工号前导零保留，缺工号时运营端保留上次结果。内置浏览器手动同步通过。[运营端接入](source/LabFlow-PostgreSQL-v2.5.29/docs/工作量API接入.md)
+
+- v2.5.29 待交付：Windows 在线更新新增 `online_update_source`，默认为本地优先、GitHub 兜底，也可选仅本地或仅 GitHub。三种模式均核对官方发布元数据，SYSTEM 任务在停服务前自动准备与校验更新包。保留首次启用条件和原有更新目录。4 项在线更新定向测试、Windows 后端开发构建、前端生产构建及静态校验、Windows PowerShell 5.1 助手拒绝已变更配置的隔离验证通过。未部署或执行实际在线升级。[配置和使用方法](source/LabFlow-PostgreSQL-v2.5.29/安装包说明.md)
+
 - v2.5.28 正式交付。新增 Windows 网页在线更新：管理员确认目标版本并重新验证密码；SYSTEM 任务再次校验正式包、备份、静默安装并检查应用与 PostgreSQL 就绪。首次启用需手动安装并注册任务。正式热更新包已传至生产 `D:\gx\sftp\inbox`，取回后与 Release 的大小和 SHA-256 一致。未执行 `verified` 入库、现场安装、重启或数据库变更；浏览器、全量后端和容器运行记为 `not_run`。[v2.5.28 安装包说明](source/LabFlow-PostgreSQL-v2.5.28/安装包说明.md)
 
 - v2.5.27 标签保留。Docker 发布成功，Windows 发布因全量 Rust 格式检查失败，未生成 Windows Release。网页在线更新功能和格式修复由 v2.5.28 完成正式交付。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47001822028) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47001822031)

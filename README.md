@@ -3,6 +3,8 @@
 当前正式交付版本为 **v2.5.28**，业务源码位于 `source/LabFlow-PostgreSQL-v2.5.28/`。
 本版新增 Windows 网页在线更新。首次手动升级并注册更新任务后，后续正式热更新包通过 SFTP 预传至 `D:\gx`，校验入库后由系统管理员在网页发起安装。[更新说明](source/LabFlow-PostgreSQL-v2.5.28/更新说明.md) · [SFTP 交接](docs/Windows-SFTP预传部署交接.md)
 
+待交付的 **v2.5.29** 支持配置更新源，默认本地预传优先、官方 GitHub 兜底。工作量 API 改为泰邦检测（HengXi 1.2.0）标准接口，输出人员工号；旧令牌须轮换。[更新源配置](source/LabFlow-PostgreSQL-v2.5.29/安装包说明.md) · [运营端接入](source/LabFlow-PostgreSQL-v2.5.29/docs/工作量API接入.md)
+
 人员变动通知按北京时间生成每日流水编号，涉及汇总的审批只更新独立《项目及人员汇总表》。工号支持管理员独立维护及个人申请，人员导出附工号，相关统计导出含「高项」。
 
 统一登录采用默认关闭的 Keycloak 试点，按账号绑定。只读工作量 API 支持限定数据读取范围。[统一登录试点](source/LabFlow-PostgreSQL-v2.5.28/docs/统一登录试点.md) · [工作量 API 接入](source/LabFlow-PostgreSQL-v2.5.28/docs/工作量API接入.md)
