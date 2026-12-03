@@ -1,14 +1,18 @@
 # LabFlow 项目共享记忆与现行开发规则
 
-> 更新：2026-12-02。唯一现行长期记忆；历史原文用于追溯。
+> 更新：2026-12-03。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式交付为 **v2.5.26**。
-> 正式源码为 `3e575efa0e094535188e8e54141bd1ef791166fe`，注释标签对象为 `c1ba7ffa66fbbeb35f8f957a666b3abe90f3b780`。
-> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.26.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.26)
-> GHCR `2.5.26` 与 `latest` 摘要均为 `sha256:b088f7b89ff830858ac6eeee49bb348f86795622c47effc3dbb6ad8edea2d72b`，已核对 `linux/amd64` 及版本和源码标记。
-> 本地 Build/All、334 项前端测试和 23 项人员模块隔离定向测试通过。正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/46824023263) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/46824023312)
+> 当前正式交付为 **v2.5.28**。
+> 正式源码为 `646411401f2fdf2297649530aedf7c96406b4315`，注释标签对象为 `8075d288c90f541a8f325ed80529de618bd0d70e`。
+> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.28.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.28)
+> GHCR `2.5.28` 与 `latest` 摘要均为 `sha256:b6f3000d381fd9aeeb58609384e4e67fa45f227f82f477e2210d26ef63b68b3c`，已核对 `linux/amd64` 及版本和源码标记。
+> 本地 Build/All、334 项前端测试和 2 项在线更新单元测试通过。正式 CI 两渠道通过。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47005329179) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47005329313)
 
 ## 本轮交付结论
+
+- v2.5.28 正式交付。新增 Windows 网页在线更新：管理员确认目标版本并重新验证密码；SYSTEM 任务再次校验正式包、备份、静默安装并检查应用与 PostgreSQL 就绪。首次启用需手动安装并注册任务。正式热更新包已传至生产 `D:\gx\sftp\inbox`，取回后与 Release 的大小和 SHA-256 一致。未执行 `verified` 入库、现场安装、重启或数据库变更；浏览器、全量后端和容器运行记为 `not_run`。[v2.5.28 安装包说明](source/LabFlow-PostgreSQL-v2.5.28/安装包说明.md)
+
+- v2.5.27 标签保留。Docker 发布成功，Windows 发布因全量 Rust 格式检查失败，未生成 Windows Release。网页在线更新功能和格式修复由 v2.5.28 完成正式交付。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47001822028) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47001822031)
 
 - v2.5.26 正式交付。人员通知改为北京时间提交日加流水（如 `20261202-001`），历史编号继续用于直达链接、调出关联及修订。审批的业务写入限于独立《项目及人员汇总表》。Git 推送遇到连接重置，核对 Git 对象后经 GitHub API 快进主线并发布新标签。取回并校验了正式 Windows 安装包、三份交付文件和 GHCR 镜像摘要。现场升级、浏览器验收、全量后端测试、容器运行和真实群投递记为 `not_run`。[v2.5.26 安装包说明](source/LabFlow-PostgreSQL-v2.5.26/安装包说明.md)
 
