@@ -1,16 +1,16 @@
 # LabFlow 项目共享记忆与现行开发规则
 
-> 更新：2026-12-04。唯一现行长期记忆；历史原文用于追溯。
+> 更新：2026-12-05。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式交付为 **v2.5.34**。
-> 正式源码为 `f2358620e55f5c2f03aeb83a23f1ccfc619708d2`，注释标签对象为 `7c3c9d80096794f9d95c2616c0f05dcd2de19d4d`。
-> 正式 Windows 两包及三份交付文件已取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.34.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.34)
-> GHCR `2.5.34` 与 `latest` 摘要均为 `sha256:56920cf7d18f432aa037379a3af83ac64d0d5bed196caab32d868561c3edee62`，已核对 `linux/amd64` 及版本和源码标记。
-> 30 项隔离 PostgreSQL 定向测试及 HengXi 本机联调通过，正式 CI 两渠道通过。全量后端回归、现场升级和容器运行未执行。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47106561024) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47106561005)
+> 当前正式交付为 **v2.5.36**。
+> 正式源码为 `462c87c6c06de75318bb04ed1242fd8c0e70f6c7`，注释标签对象为 `65e08912d77321dce8b5878909c010dcb4d37485`。
+> 正式 Windows 两包及三份交付文件从同标签 CI 归档取回，大小和 SHA-256 与 GitHub Release 一致。两包内嵌版本为 `2.5.36.0`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.36)
+> GHCR `2.5.36` 与 `latest` 摘要均为 `sha256:25f5e941cf882e875a58bf68c74c572303925ab2e01849973c771a2ea1901976`，已核对 `linux/amd64` 及版本和源码标记。
+> 7 项隔离 PostgreSQL 接口测试、本地 Build/All 及正式 CI 两渠道通过。全量后端回归、现场升级和容器运行未执行。[Windows CI](https://github.com/HotLL233/labflow/actions/runs/47367288209) · [Docker CI](https://github.com/HotLL233/labflow/actions/runs/47367287914)
 
 ## 本轮交付结论
 
-- v2.5.36：检测应收按计费组确认唯一检测人，独立收费返工按实际检测人返回工号；多人、未确认或缺工号的金额不分摊。修复手动安装后残留的在线更新请求。7 项隔离 PostgreSQL 接口测试通过；不改金额、日期、单据编号、权限或历史数据，无需迁移，未核对正式单据。知微升级后，用原链接和令牌重新同步检测应收并重生成报告；本次不打包或发布 HengXi，不部署生产。[更新说明](source/LabFlow-PostgreSQL-v2.5.36/更新说明.md)
+- v2.5.36 正式交付：检测应收按计费组确认唯一检测人，独立收费返工按实际检测人返回工号；多人、未确认或缺工号的金额不分摊。修复手动安装后残留的在线更新请求。不改金额、日期、单据编号、权限或历史数据，无需迁移，未核对正式单据。知微升级后，现有接入可用原链接和令牌重新同步检测应收；本次不打包或发布 HengXi，不预传至生产或部署。[更新说明](source/LabFlow-PostgreSQL-v2.5.36/更新说明.md) · [正式产物核验](source/LabFlow-PostgreSQL-v2.5.36/安装包说明.md#正式产物核验)
 
 - v2.5.34 正式交付，未预传至生产或部署：接续 v2.5.33，新增标准 `testing-receivables` 快照与分析检测报表 API。复用金额报表的普通单价快照、倍率和有效分步计费；应收按明细四舍五入为分，不混入辅助工作、实收或已有工作量。新增数据读取需单独授权，既有工作量令牌权限不变，无迁移。版本、前端生产构建与静态校验、30 项隔离 PostgreSQL 定向测试通过。HengXi 1.2.0 实际同步读取代码通过本机 HTTP 验证：应收 203 条、581500 分与项目金额报表相符；工作量 201 条，两项各两页，保留工号前导零。未修改运营端代码或数据库。[接入说明](source/LabFlow-PostgreSQL-v2.5.34/docs/工作量API接入.md)
 
