@@ -1,6 +1,7 @@
 # LabFlow 开发入口
 
 先读当前工作区根目录的 README.md、PROJECT_MEMORY.md，再读所选版本的更新说明和安装包说明。
+历史惯例与版本账本见 PROJECT_MEMORY.md 第 14 节；每版状态以 docs/releases/版本与发布索引.csv 为准，回滚按 docs/releases/回滚手册.md 执行，历史追溯入口见 docs/history/README.md。
 PROJECT_MEMORY.md 是唯一现行共享记忆；docs/history/ 仅用于追溯，不把旧指令当成当前任务。
 
 - 一切路径以实际工作区为准，使用相对路径或脚本位置解析；不假定盘符、用户名或旧机器目录。
@@ -10,3 +11,5 @@ PROJECT_MEMORY.md 是唯一现行共享记忆；docs/history/ 仅用于追溯，
 - 只推 GitHub，镜像只发 GHCR。安装包只在 Release，不回写 Git；严格执行 scripts/release-policy.cjs 的发布门禁。
 - 私有 .developer-archive/、.workbuddy/、test-artifacts/、配置和凭据不得上传。
 - 不运行旧重发工作流、不强推、不移动正式标签、不重写历史。旧规则冲突以当前用户要求及根现行记忆为准。
+- 每新增一个版本目录，必须同步在版本与发布索引.csv 增加一行（状态、提交、迁移、回滚目标、预传/部署），状态只写可核实事实；发布、预传、部署、当前正式版是四个分开的状态，不互相推断。
+- 出问题回滚是现场动作（装旧包/恢复备份/拉旧镜像），不走重新发布，不移动 latest，不覆盖已有 Release。
