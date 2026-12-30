@@ -1,137 +1,154 @@
-version,source_folder_in_main,tag_exists,release_exists,status,notes
-v1.1.0,,True,True,published,
-v2.2.18,LabFlow-PostgreSQL-v2.2.18,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.2.19,LabFlow-PostgreSQL-v2.2.19,True,True,published,早期主线目录VERSION为2.2.20，原样归档；复现使用对应tag
-v2.2.20,,True,False,tag-only,
-v2.2.21,LabFlow-PostgreSQL-v2.2.21,True,False,tag-only,
-v2.2.21.1,,True,True,published,早期四段标签/旧附件命名保留，不用于新版本发布规则
-v2.2.21.2,,True,True,published,早期四段标签/旧附件命名保留，不用于新版本发布规则
-v2.2.21.3,,True,True,published,早期四段标签/旧附件命名保留，不用于新版本发布规则
-v2.2.21.4,,True,True,published,早期四段标签/旧附件命名保留，不用于新版本发布规则
-v2.3.0,LabFlow-PostgreSQL-v2.3.0,True,True,published,
-v2.3.1,LabFlow-PostgreSQL-v2.3.1,True,True,published,
-v2.3.2,LabFlow-PostgreSQL-v2.3.2,True,True,published,
-v2.3.3,LabFlow-PostgreSQL-v2.3.3,True,True,published,
-v2.3.4,LabFlow-PostgreSQL-v2.3.4,True,True,published,
-v2.3.5,LabFlow-PostgreSQL-v2.3.5,True,True,published,
-v2.3.6,LabFlow-PostgreSQL-v2.3.6,True,True,published,
-v2.3.7,LabFlow-PostgreSQL-v2.3.7,True,True,published,
-v2.3.8,LabFlow-PostgreSQL-v2.3.8,True,True,published,
-v2.3.9,LabFlow-PostgreSQL-v2.3.9,True,True,published,2026-11-05：两个错标变体按SHA-256转存非正式历史归档；本页只保留v2.3.9双包
-v2.3.10,LabFlow-PostgreSQL-v2.3.10,True,True,published,
-v2.3.11,LabFlow-PostgreSQL-v2.3.11,True,True,published,
-v2.3.12,LabFlow-PostgreSQL-v2.3.12,True,True,published,
-v2.3.13,LabFlow-PostgreSQL-v2.3.13,True,True,published,
-v2.3.14,LabFlow-PostgreSQL-v2.3.14,True,True,published,
-v2.3.15,LabFlow-PostgreSQL-v2.3.15,True,True,published,
-v2.3.16,LabFlow-PostgreSQL-v2.3.16,True,True,published,
-v2.3.17,LabFlow-PostgreSQL-v2.3.17,True,True,published,
-v2.3.18,LabFlow-PostgreSQL-v2.3.18,True,True,published,
-v2.3.19,LabFlow-PostgreSQL-v2.3.19,True,True,published,
-v2.3.20,LabFlow-PostgreSQL-v2.3.20,True,True,published,
-v2.3.21,LabFlow-PostgreSQL-v2.3.21,True,True,published,
-v2.3.22,LabFlow-PostgreSQL-v2.3.22,True,True,published,
-v2.3.23,LabFlow-PostgreSQL-v2.3.23,True,True,published,
-v2.3.24,LabFlow-PostgreSQL-v2.3.24,True,True,published,
-v2.3.25,LabFlow-PostgreSQL-v2.3.25,True,True,published,
-v2.3.26,LabFlow-PostgreSQL-v2.3.26,True,True,published,
-v2.3.27,LabFlow-PostgreSQL-v2.3.27,True,True,published,
-v2.3.28,LabFlow-PostgreSQL-v2.3.28,True,True,published,
-v2.3.29,LabFlow-PostgreSQL-v2.3.29,True,True,published,
-v2.3.30,LabFlow-PostgreSQL-v2.3.30,True,True,published,
-v2.3.31,LabFlow-PostgreSQL-v2.3.31,True,True,published,
-v2.3.32,LabFlow-PostgreSQL-v2.3.32,True,True,published,
-v2.3.33,LabFlow-PostgreSQL-v2.3.33,True,True,published,
-v2.3.34,LabFlow-PostgreSQL-v2.3.34,True,True,published,
-v2.3.35,LabFlow-PostgreSQL-v2.3.35,True,True,published,
-v2.3.36,LabFlow-PostgreSQL-v2.3.36,True,True,published,
-v2.3.37,LabFlow-PostgreSQL-v2.3.37,True,True,published,
-v2.3.38,LabFlow-PostgreSQL-v2.3.38,True,True,published,
-v2.3.39,LabFlow-PostgreSQL-v2.3.39,True,True,published,
-v2.3.40,LabFlow-PostgreSQL-v2.3.40,True,True,published,
-v2.3.41,LabFlow-PostgreSQL-v2.3.41,True,True,published,
-v2.3.42,LabFlow-PostgreSQL-v2.3.42,True,True,published,
-v2.3.43,LabFlow-PostgreSQL-v2.3.43,True,True,published,
-v2.3.44,LabFlow-PostgreSQL-v2.3.44,True,True,published,
-v2.3.45,LabFlow-PostgreSQL-v2.3.45,True,True,published,
-v2.3.46,LabFlow-PostgreSQL-v2.3.46,True,True,published,
-v2.3.47,LabFlow-PostgreSQL-v2.3.47,True,True,published,
-v2.3.48,LabFlow-PostgreSQL-v2.3.48,True,True,published,
-v2.3.49,LabFlow-PostgreSQL-v2.3.49,True,True,published,
-v2.3.50,LabFlow-PostgreSQL-v2.3.50,True,True,published,
-v2.3.51,LabFlow-PostgreSQL-v2.3.51,True,True,published,
-v2.3.52,LabFlow-PostgreSQL-v2.3.52,True,True,published,
-v2.3.53,LabFlow-PostgreSQL-v2.3.53,True,True,published,
-v2.3.54,LabFlow-PostgreSQL-v2.3.54,True,True,published,
-v2.3.55,LabFlow-PostgreSQL-v2.3.55,True,True,published,
-v2.3.56,LabFlow-PostgreSQL-v2.3.56,True,True,published,
-v2.3.57,LabFlow-PostgreSQL-v2.3.57,True,True,published,
-v2.3.58,LabFlow-PostgreSQL-v2.3.58,True,True,published,
-v2.3.59,LabFlow-PostgreSQL-v2.3.59,True,True,published,
-v2.3.60,LabFlow-PostgreSQL-v2.3.60,True,True,published,
-v2.3.61,LabFlow-PostgreSQL-v2.3.61,True,True,published,
-v2.3.62,LabFlow-PostgreSQL-v2.3.62,True,True,published,
-v2.3.63,LabFlow-PostgreSQL-v2.3.63,True,True,published,
-v2.3.64,LabFlow-PostgreSQL-v2.3.64,True,True,published,
-v2.3.65,LabFlow-PostgreSQL-v2.3.65,True,True,published,
-v2.3.66,LabFlow-PostgreSQL-v2.3.66,True,True,published,
-v2.3.67,LabFlow-PostgreSQL-v2.3.67,True,True,published,
-v2.3.68,LabFlow-PostgreSQL-v2.3.68,True,True,published,
-v2.3.69,LabFlow-PostgreSQL-v2.3.69,True,True,published,
-v2.3.70,LabFlow-PostgreSQL-v2.3.70,True,True,published,
-v2.3.71,LabFlow-PostgreSQL-v2.3.71,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.3.72,LabFlow-PostgreSQL-v2.3.72,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.3.73,LabFlow-PostgreSQL-v2.3.73,True,False,tag-only,当时CI失败，未完成正式发布；v2.3.75承接，旧标签保留
-v2.3.74,LabFlow-PostgreSQL-v2.3.74,True,False,tag-only,当时CI失败，未完成正式发布；v2.3.75承接，旧标签保留
-v2.3.75,LabFlow-PostgreSQL-v2.3.75,True,True,published,
-v2.3.76,LabFlow-PostgreSQL-v2.3.76,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.3.77,LabFlow-PostgreSQL-v2.3.77,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.3.78,LabFlow-PostgreSQL-v2.3.78,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.3.79,LabFlow-PostgreSQL-v2.3.79,True,True,published,
-v2.3.80,LabFlow-PostgreSQL-v2.3.80,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.3.81,LabFlow-PostgreSQL-v2.3.81,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.3.82,LabFlow-PostgreSQL-v2.3.82,False,False,source-only,有源码不等于曾独立正式发布；查看历史档案
-v2.4.0,LabFlow-PostgreSQL-v2.4.0,True,True,published,
-v2.4.1,LabFlow-PostgreSQL-v2.4.1,True,True,published,
-v2.4.2,LabFlow-PostgreSQL-v2.4.2,True,True,published,
-v2.4.3,LabFlow-PostgreSQL-v2.4.3,True,True,published,
-v2.4.4,LabFlow-PostgreSQL-v2.4.4,True,True,published,
-v2.4.5,LabFlow-PostgreSQL-v2.4.5,True,True,published,
-v2.4.6,LabFlow-PostgreSQL-v2.4.6,True,True,published,
-v2.4.7,LabFlow-PostgreSQL-v2.4.7,True,True,published,历史正式软件；原标签及业务源码保留
-v2.4.8,LabFlow-PostgreSQL-v2.4.8,True,True,published,后台布局优化；历史正式版本与标签保留
-v2.4.9,LabFlow-PostgreSQL-v2.4.9,True,True,published,B方案双栏管理布局；Windows两包/Release/GHCR及本地取回校验完成
-v2.4.10,LabFlow-PostgreSQL-v2.4.10,True,True,published,23个管理入口及二三级页面整改；Windows两包/Release/GHCR及本地取回核验完成
-v2.4.11,LabFlow-PostgreSQL-v2.4.11,True,True,published,未配置系统设置误报修复；Windows两包/Release/GHCR及本地取回核验完成
-v2.4.12,LabFlow-PostgreSQL-v2.4.12,True,True,published,分析检测统计保留现有习惯布局；Windows两包/Release/GHCR及正式文件取回核验完成
-v2.4.13,LabFlow-PostgreSQL-v2.4.13,True,True,published,实际计量方法与公共账号送样人及旧权限兼容优化；Windows两包/Release/GHCR及正式文件取回核验完成
-v2.4.14,LabFlow-PostgreSQL-v2.4.14,True,True,published,用户权限与录入精简及自定义公共用途和角色模板；Windows两包/Release/GHCR及正式文件取回核验完成
-v2.5.0,LabFlow-PostgreSQL-v2.5.0,True,True,published,AI助手多模型配置与权限内查询总结及语音草稿；Windows两包/Release/GHCR及正式文件取回核验完成
-v2.5.1,LabFlow-PostgreSQL-v2.5.1,True,True,published,AI权限入口与业务授权及送样草稿调用修复；Windows两包/Release/GHCR及正式文件取回核验完成
-v2.5.2,LabFlow-PostgreSQL-v2.5.2,True,True,published,AI本人通知已读与四类填报预览确认代办；Windows两包/Release/GHCR及正式文件取回核验完成
-v2.5.3,LabFlow-PostgreSQL-v2.5.3,True,True,published,基于v2.4.14的双入口送样防重复修复；不含AI助手；Windows两包/Release/GHCR及正式文件取回核验完成
-v2.5.4,LabFlow-PostgreSQL-v2.5.4,True,True,published,分析公共账号来源工作量人员归属修复；Windows两包与GHCR已发布
-v2.5.5,LabFlow-PostgreSQL-v2.5.5,True,True,published,人员变动通知记录下级页；Windows两包与GHCR已发布并取回核验
-v2.5.6,LabFlow-PostgreSQL-v2.5.6,True,True,published,多步骤工作量和计费；Windows两包与GHCR已发布并取回核验
-v2.5.7,LabFlow-PostgreSQL-v2.5.7,True,True,published,方法子步骤展示与主数据 Excel 配置；Windows 两包与 GHCR 已发布并取回核验
-archive/legacy-binaries-20261105,,True,True,historical-assets-archive,4份唯一历史字节及校验清单；非软件版本，不更新latest
-v2.5.8,LabFlow-PostgreSQL-v2.5.8,True,True,published,子步骤多选和管理布局；Windows 两包及 GHCR 已发布并取回核验
-v2.5.9,LabFlow-PostgreSQL-v2.5.9,True,True,published,多步骤检测数量及金额预览修复；Windows 两包及 GHCR 已发布并取回核验
-v2.5.10,LabFlow-PostgreSQL-v2.5.10,True,True,published,可限定范围的只读工作量 API；Windows 两包及 GHCR 已发布并核验；衡析接收端未适配
-v2.5.11,LabFlow-PostgreSQL-v2.5.11,False,False,source-only,工作量 API 接入永久删除；已纳入 v2.5.12
-v2.5.12,LabFlow-PostgreSQL-v2.5.12,True,True,published,Keycloak 统一登录试点默认关闭；保留工作量 API 接入删除；Windows 两包及 GHCR 已发布并核验
-v2.5.13,LabFlow-PostgreSQL-v2.5.13,True,True,published,修复人员反馈操作已保存却报错；Windows 两包及 GHCR 已发布并核验；未部署现网
-v2.5.14,LabFlow-PostgreSQL-v2.5.14,True,True,published,修复批量删除计费及研发汇总；Windows 两包和 GHCR 已核验；合成备份试升级通过；未部署现网
-v2.5.15,LabFlow-PostgreSQL-v2.5.15,True,True,published,修复分析检测和研发送样刷新分页及人员明细导出；Windows 两包和 GHCR 已核验；未部署现网
-v2.5.16,LabFlow-PostgreSQL-v2.5.16,True,True,published,实验室和项目汇总分组合并；人员原始记录逐条导出；Windows 两包和 GHCR 已核验；未部署现网
-v2.5.17,LabFlow-PostgreSQL-v2.5.17,True,True,published,钉钉通知单次配置公网地址并自动生成记录链接；Windows 两包和 GHCR 已核验；未部署现网
-v2.5.18,LabFlow-PostgreSQL-v2.5.18,True,True,published,分步处理组倍率与检测人记录编辑；Windows 两包和 GHCR 已核验；未部署现网
-v2.5.19,LabFlow-PostgreSQL-v2.5.19,True,True,published,自动分组和按处理方式录步骤。Windows 两包和 GHCR 已核验。合成旧库试升级及原批次续录通过
-v2.5.20,LabFlow-PostgreSQL-v2.5.20,True,True,published,用户工号和人员导出。修复 Windows 备份校验弹窗。Windows 两包和 GHCR 已核验。合成旧库升级和备份恢复通过
-v2.5.23,LabFlow-PostgreSQL-v2.5.23,True,True,published,人员反馈接入用户管理与主数据。相关统计导出补齐高项。包含 v2.5.21 和 v2.5.22 的功能。Windows 两包及 GHCR 已核验
-v2.5.26,LabFlow-PostgreSQL-v2.5.26,True,True,published,人员通知采用年月日加每日流水。审批只更新独立项目及人员汇总表。包含手填新人员项目方法和跨实验室调动修复。Windows 两包及 GHCR 已核验
-v2.5.27,LabFlow-PostgreSQL-v2.5.27,True,False,docker-only,GHCR 发布成功；Windows Rust 格式检查失败。保留标签；在线更新由 v2.5.28 完成正式交付
-v2.5.28,LabFlow-PostgreSQL-v2.5.28,True,True,published,Windows 网页在线更新。正式两包及 GHCR 已核验；热更新包已传生产收件目录并取回校验；未入库或安装
-v2.5.29,LabFlow-PostgreSQL-v2.5.29,True,True,published,工作量 API 兼容 HengXi 并输出工号；旧地址和令牌停用。在线更新默认本地优先和 GitHub 兜底。Windows 两包及 GHCR 已核验
-v2.5.34,LabFlow-PostgreSQL-v2.5.34,True,True,published,检测应收、分析检测报表及通知规则与渠道删除。Windows 两包及 GHCR 已核验；未预传至生产或部署
-v2.5.36,LabFlow-PostgreSQL-v2.5.36,True,True,current-official,修复分步检测应收工号归属及手动升级后残留的更新请求。Windows 两包及 GHCR 已核验；未预传至生产或部署
+version,source_folder_in_main,tag_exists,release_exists,status,commit,db_migration,data_compatible_with,rollback_to,pretransferred,deployed,notes
+v1.1.0,,True,True,published,,,,,,,
+v2.2.18,LabFlow-PostgreSQL-v2.2.18,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.2.19,LabFlow-PostgreSQL-v2.2.19,True,True,published,,,,,,,早期主线目录VERSION为2.2.20，原样归档；复现使用对应tag
+v2.2.20,,True,False,tag-only,,,,,,,
+v2.2.21,LabFlow-PostgreSQL-v2.2.21,True,False,tag-only,,,,,,,
+v2.2.21.1,,True,True,published,,,,,,,早期四段标签/旧附件命名保留，不用于新版本发布规则
+v2.2.21.2,,True,True,published,,,,,,,早期四段标签/旧附件命名保留，不用于新版本发布规则
+v2.2.21.3,,True,True,published,,,,,,,早期四段标签/旧附件命名保留，不用于新版本发布规则
+v2.2.21.4,,True,True,published,,,,,,,早期四段标签/旧附件命名保留，不用于新版本发布规则
+v2.3.0,LabFlow-PostgreSQL-v2.3.0,True,True,published,,,,,,,
+v2.3.1,LabFlow-PostgreSQL-v2.3.1,True,True,published,,,,,,,
+v2.3.2,LabFlow-PostgreSQL-v2.3.2,True,True,published,,,,,,,
+v2.3.3,LabFlow-PostgreSQL-v2.3.3,True,True,published,,,,,,,
+v2.3.4,LabFlow-PostgreSQL-v2.3.4,True,True,published,,,,,,,
+v2.3.5,LabFlow-PostgreSQL-v2.3.5,True,True,published,,,,,,,
+v2.3.6,LabFlow-PostgreSQL-v2.3.6,True,True,published,,,,,,,
+v2.3.7,LabFlow-PostgreSQL-v2.3.7,True,True,published,,,,,,,
+v2.3.8,LabFlow-PostgreSQL-v2.3.8,True,True,published,,,,,,,
+v2.3.9,LabFlow-PostgreSQL-v2.3.9,True,True,published,,,,,,,2026-11-05：两个错标变体按SHA-256转存非正式历史归档；本页只保留v2.3.9双包
+v2.3.10,LabFlow-PostgreSQL-v2.3.10,True,True,published,,,,,,,
+v2.3.11,LabFlow-PostgreSQL-v2.3.11,True,True,published,,,,,,,
+v2.3.12,LabFlow-PostgreSQL-v2.3.12,True,True,published,,,,,,,
+v2.3.13,LabFlow-PostgreSQL-v2.3.13,True,True,published,,,,,,,
+v2.3.14,LabFlow-PostgreSQL-v2.3.14,True,True,published,,,,,,,
+v2.3.15,LabFlow-PostgreSQL-v2.3.15,True,True,published,,,,,,,
+v2.3.16,LabFlow-PostgreSQL-v2.3.16,True,True,published,,,,,,,
+v2.3.17,LabFlow-PostgreSQL-v2.3.17,True,True,published,,,,,,,
+v2.3.18,LabFlow-PostgreSQL-v2.3.18,True,True,published,,,,,,,
+v2.3.19,LabFlow-PostgreSQL-v2.3.19,True,True,published,,,,,,,
+v2.3.20,LabFlow-PostgreSQL-v2.3.20,True,True,published,,,,,,,
+v2.3.21,LabFlow-PostgreSQL-v2.3.21,True,True,published,,,,,,,
+v2.3.22,LabFlow-PostgreSQL-v2.3.22,True,True,published,,,,,,,
+v2.3.23,LabFlow-PostgreSQL-v2.3.23,True,True,published,,,,,,,
+v2.3.24,LabFlow-PostgreSQL-v2.3.24,True,True,published,,,,,,,
+v2.3.25,LabFlow-PostgreSQL-v2.3.25,True,True,published,,,,,,,
+v2.3.26,LabFlow-PostgreSQL-v2.3.26,True,True,published,,,,,,,
+v2.3.27,LabFlow-PostgreSQL-v2.3.27,True,True,published,,,,,,,
+v2.3.28,LabFlow-PostgreSQL-v2.3.28,True,True,published,,,,,,,
+v2.3.29,LabFlow-PostgreSQL-v2.3.29,True,True,published,,,,,,,
+v2.3.30,LabFlow-PostgreSQL-v2.3.30,True,True,published,,,,,,,
+v2.3.31,LabFlow-PostgreSQL-v2.3.31,True,True,published,,,,,,,
+v2.3.32,LabFlow-PostgreSQL-v2.3.32,True,True,published,,,,,,,
+v2.3.33,LabFlow-PostgreSQL-v2.3.33,True,True,published,,,,,,,
+v2.3.34,LabFlow-PostgreSQL-v2.3.34,True,True,published,,,,,,,
+v2.3.35,LabFlow-PostgreSQL-v2.3.35,True,True,published,,,,,,,
+v2.3.36,LabFlow-PostgreSQL-v2.3.36,True,True,published,,,,,,,
+v2.3.37,LabFlow-PostgreSQL-v2.3.37,True,True,published,,,,,,,
+v2.3.38,LabFlow-PostgreSQL-v2.3.38,True,True,published,,,,,,,
+v2.3.39,LabFlow-PostgreSQL-v2.3.39,True,True,published,,,,,,,
+v2.3.40,LabFlow-PostgreSQL-v2.3.40,True,True,published,,,,,,,
+v2.3.41,LabFlow-PostgreSQL-v2.3.41,True,True,published,,,,,,,
+v2.3.42,LabFlow-PostgreSQL-v2.3.42,True,True,published,,,,,,,
+v2.3.43,LabFlow-PostgreSQL-v2.3.43,True,True,published,,,,,,,
+v2.3.44,LabFlow-PostgreSQL-v2.3.44,True,True,published,,,,,,,
+v2.3.45,LabFlow-PostgreSQL-v2.3.45,True,True,published,,,,,,,
+v2.3.46,LabFlow-PostgreSQL-v2.3.46,True,True,published,,,,,,,
+v2.3.47,LabFlow-PostgreSQL-v2.3.47,True,True,published,,,,,,,
+v2.3.48,LabFlow-PostgreSQL-v2.3.48,True,True,published,,,,,,,
+v2.3.49,LabFlow-PostgreSQL-v2.3.49,True,True,published,,,,,,,
+v2.3.50,LabFlow-PostgreSQL-v2.3.50,True,True,published,,,,,,,
+v2.3.51,LabFlow-PostgreSQL-v2.3.51,True,True,published,,,,,,,
+v2.3.52,LabFlow-PostgreSQL-v2.3.52,True,True,published,,,,,,,
+v2.3.53,LabFlow-PostgreSQL-v2.3.53,True,True,published,,,,,,,
+v2.3.54,LabFlow-PostgreSQL-v2.3.54,True,True,published,,,,,,,
+v2.3.55,LabFlow-PostgreSQL-v2.3.55,True,True,published,,,,,,,
+v2.3.56,LabFlow-PostgreSQL-v2.3.56,True,True,published,,,,,,,
+v2.3.57,LabFlow-PostgreSQL-v2.3.57,True,True,published,,,,,,,
+v2.3.58,LabFlow-PostgreSQL-v2.3.58,True,True,published,,,,,,,
+v2.3.59,LabFlow-PostgreSQL-v2.3.59,True,True,published,,,,,,,
+v2.3.60,LabFlow-PostgreSQL-v2.3.60,True,True,published,,,,,,,
+v2.3.61,LabFlow-PostgreSQL-v2.3.61,True,True,published,,,,,,,
+v2.3.62,LabFlow-PostgreSQL-v2.3.62,True,True,published,,,,,,,
+v2.3.63,LabFlow-PostgreSQL-v2.3.63,True,True,published,,,,,,,
+v2.3.64,LabFlow-PostgreSQL-v2.3.64,True,True,published,,,,,,,
+v2.3.65,LabFlow-PostgreSQL-v2.3.65,True,True,published,,,,,,,
+v2.3.66,LabFlow-PostgreSQL-v2.3.66,True,True,published,,,,,,,
+v2.3.67,LabFlow-PostgreSQL-v2.3.67,True,True,published,,,,,,,
+v2.3.68,LabFlow-PostgreSQL-v2.3.68,True,True,published,,,,,,,
+v2.3.69,LabFlow-PostgreSQL-v2.3.69,True,True,published,,,,,,,
+v2.3.70,LabFlow-PostgreSQL-v2.3.70,True,True,published,,,,,,,
+v2.3.71,LabFlow-PostgreSQL-v2.3.71,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.3.72,LabFlow-PostgreSQL-v2.3.72,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.3.73,LabFlow-PostgreSQL-v2.3.73,True,False,tag-only,,,,,,,当时CI失败，未完成正式发布；v2.3.75承接，旧标签保留
+v2.3.74,LabFlow-PostgreSQL-v2.3.74,True,False,tag-only,,,,,,,当时CI失败，未完成正式发布；v2.3.75承接，旧标签保留
+v2.3.75,LabFlow-PostgreSQL-v2.3.75,True,True,published,,,,,,,
+v2.3.76,LabFlow-PostgreSQL-v2.3.76,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.3.77,LabFlow-PostgreSQL-v2.3.77,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.3.78,LabFlow-PostgreSQL-v2.3.78,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.3.79,LabFlow-PostgreSQL-v2.3.79,True,True,published,,,,,,,
+v2.3.80,LabFlow-PostgreSQL-v2.3.80,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.3.81,LabFlow-PostgreSQL-v2.3.81,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.3.82,LabFlow-PostgreSQL-v2.3.82,False,False,source-only,,,,,,,有源码不等于曾独立正式发布；查看历史档案
+v2.4.0,LabFlow-PostgreSQL-v2.4.0,True,True,published,,,,,,,
+v2.4.1,LabFlow-PostgreSQL-v2.4.1,True,True,published,,,,,,,
+v2.4.2,LabFlow-PostgreSQL-v2.4.2,True,True,published,,,,,,,
+v2.4.3,LabFlow-PostgreSQL-v2.4.3,True,True,published,,,,,,,
+v2.4.4,LabFlow-PostgreSQL-v2.4.4,True,True,published,,,,,,,
+v2.4.5,LabFlow-PostgreSQL-v2.4.5,True,True,published,,,,,,,
+v2.4.6,LabFlow-PostgreSQL-v2.4.6,True,True,published,,,,,,,
+v2.4.7,LabFlow-PostgreSQL-v2.4.7,True,True,published,,,,,,,历史正式软件；原标签及业务源码保留
+v2.4.8,LabFlow-PostgreSQL-v2.4.8,True,True,published,,,,,,,后台布局优化；历史正式版本与标签保留
+v2.4.9,LabFlow-PostgreSQL-v2.4.9,True,True,published,,,,,,,B方案双栏管理布局；Windows两包/Release/GHCR及本地取回校验完成
+v2.4.10,LabFlow-PostgreSQL-v2.4.10,True,True,published,,,,,,,23个管理入口及二三级页面整改；Windows两包/Release/GHCR及本地取回核验完成
+v2.4.11,LabFlow-PostgreSQL-v2.4.11,True,True,published,,,,,,,未配置系统设置误报修复；Windows两包/Release/GHCR及本地取回核验完成
+v2.4.12,LabFlow-PostgreSQL-v2.4.12,True,True,published,,,,,,,分析检测统计保留现有习惯布局；Windows两包/Release/GHCR及正式文件取回核验完成
+v2.4.13,LabFlow-PostgreSQL-v2.4.13,True,True,published,,,,,,,实际计量方法与公共账号送样人及旧权限兼容优化；Windows两包/Release/GHCR及正式文件取回核验完成
+v2.4.14,LabFlow-PostgreSQL-v2.4.14,True,True,published,,,,,,,用户权限与录入精简及自定义公共用途和角色模板；Windows两包/Release/GHCR及正式文件取回核验完成
+v2.5.0,LabFlow-PostgreSQL-v2.5.0,True,True,published,,,,,,,AI助手多模型配置与权限内查询总结及语音草稿；Windows两包/Release/GHCR及正式文件取回核验完成
+v2.5.1,LabFlow-PostgreSQL-v2.5.1,True,True,published,,,,,,,AI权限入口与业务授权及送样草稿调用修复；Windows两包/Release/GHCR及正式文件取回核验完成
+v2.5.2,LabFlow-PostgreSQL-v2.5.2,True,True,published,,,,,,,AI本人通知已读与四类填报预览确认代办；Windows两包/Release/GHCR及正式文件取回核验完成
+v2.5.3,LabFlow-PostgreSQL-v2.5.3,True,True,published,,,,,,,基于v2.4.14的双入口送样防重复修复；不含AI助手；Windows两包/Release/GHCR及正式文件取回核验完成
+v2.5.4,LabFlow-PostgreSQL-v2.5.4,True,True,published,,,,,,,分析公共账号来源工作量人员归属修复；Windows两包与GHCR已发布
+v2.5.5,LabFlow-PostgreSQL-v2.5.5,True,True,published,,,,,,,人员变动通知记录下级页；Windows两包与GHCR已发布并取回核验
+v2.5.6,LabFlow-PostgreSQL-v2.5.6,True,True,published,,,,,,,多步骤工作量和计费；Windows两包与GHCR已发布并取回核验
+v2.5.7,LabFlow-PostgreSQL-v2.5.7,True,True,published,,,,,,,方法子步骤展示与主数据 Excel 配置；Windows 两包与 GHCR 已发布并取回核验
+archive/legacy-binaries-20261105,,True,True,historical-assets-archive,,,,,,,4份唯一历史字节及校验清单；非软件版本，不更新latest
+v2.5.8,LabFlow-PostgreSQL-v2.5.8,True,True,published,,,,,,,子步骤多选和管理布局；Windows 两包及 GHCR 已发布并取回核验
+v2.5.9,LabFlow-PostgreSQL-v2.5.9,True,True,published,,,,,,,多步骤检测数量及金额预览修复；Windows 两包及 GHCR 已发布并取回核验
+v2.5.10,LabFlow-PostgreSQL-v2.5.10,True,True,published,,,,,,,可限定范围的只读工作量 API；Windows 两包及 GHCR 已发布并核验；衡析接收端未适配
+v2.5.11,LabFlow-PostgreSQL-v2.5.11,False,False,source-only,,,,,,,工作量 API 接入永久删除；已纳入 v2.5.12
+v2.5.12,LabFlow-PostgreSQL-v2.5.12,True,True,published,,,,,,,Keycloak 统一登录试点默认关闭；保留工作量 API 接入删除；Windows 两包及 GHCR 已发布并核验
+v2.5.13,LabFlow-PostgreSQL-v2.5.13,True,True,published,,,,,,,修复人员反馈操作已保存却报错；Windows 两包及 GHCR 已发布并核验；未部署现网
+v2.5.14,LabFlow-PostgreSQL-v2.5.14,True,True,published,,,,,,,修复批量删除计费及研发汇总；Windows 两包和 GHCR 已核验；合成备份试升级通过；未部署现网
+v2.5.15,LabFlow-PostgreSQL-v2.5.15,True,True,published,,,,,,,修复分析检测和研发送样刷新分页及人员明细导出；Windows 两包和 GHCR 已核验；未部署现网
+v2.5.16,LabFlow-PostgreSQL-v2.5.16,True,True,published,,,,,,,实验室和项目汇总分组合并；人员原始记录逐条导出；Windows 两包和 GHCR 已核验；未部署现网
+v2.5.17,LabFlow-PostgreSQL-v2.5.17,True,True,published,,,,,,,钉钉通知单次配置公网地址并自动生成记录链接；Windows 两包和 GHCR 已核验；未部署现网
+v2.5.18,LabFlow-PostgreSQL-v2.5.18,True,True,published,,,,,,,分步处理组倍率与检测人记录编辑；Windows 两包和 GHCR 已核验；未部署现网
+v2.5.19,LabFlow-PostgreSQL-v2.5.19,True,True,published,,,,,,,自动分组和按处理方式录步骤。Windows 两包和 GHCR 已核验。合成旧库试升级及原批次续录通过
+v2.5.20,LabFlow-PostgreSQL-v2.5.20,True,True,published,,,,,,,用户工号和人员导出。修复 Windows 备份校验弹窗。Windows 两包和 GHCR 已核验。合成旧库升级和备份恢复通过
+v2.5.23,LabFlow-PostgreSQL-v2.5.23,True,True,published,,,,,,,人员反馈接入用户管理与主数据。相关统计导出补齐高项。包含 v2.5.21 和 v2.5.22 的功能。Windows 两包及 GHCR 已核验
+v2.5.26,LabFlow-PostgreSQL-v2.5.26,True,True,published,,,,,,,人员通知采用年月日加每日流水。审批只更新独立项目及人员汇总表。包含手填新人员项目方法和跨实验室调动修复。Windows 两包及 GHCR 已核验
+v2.5.27,LabFlow-PostgreSQL-v2.5.27,True,False,docker-only,,,,,,,GHCR 发布成功；Windows Rust 格式检查失败。保留标签；在线更新由 v2.5.28 完成正式交付
+v2.5.28,LabFlow-PostgreSQL-v2.5.28,True,True,published,,,,,,,Windows 网页在线更新。正式两包及 GHCR 已核验；热更新包已传生产收件目录并取回校验；未入库或安装
+v2.5.29,LabFlow-PostgreSQL-v2.5.29,True,True,published,,,,,,,工作量 API 兼容 HengXi 并输出工号；旧地址和令牌停用。在线更新默认本地优先和 GitHub 兜底。Windows 两包及 GHCR 已核验
+v2.5.34,LabFlow-PostgreSQL-v2.5.34,True,True,published,,,,,,,检测应收、分析检测报表及通知规则与渠道删除。Windows 两包及 GHCR 已核验；未预传至生产或部署
+v2.5.35,LabFlow-PostgreSQL-v2.5.35,False,False,source-only,,无,v2.5.34,v2.5.34,,,本地迭代快照；无标签无Release；更新说明仍为v2.5.34标题；不事后补造正式发布
+v2.5.36,LabFlow-PostgreSQL-v2.5.36,True,True,current-official,462c87c6c06de75318bb04ed1242fd8c0e70f6c7,,,v2.5.34,,,修复分步检测应收工号归属及手动升级后残留的更新请求。Windows 两包及 GHCR 已核验；未预传至生产或部署；回滚目标与账本字段于2026-12-30整理时补记
+v2.5.38,LabFlow-PostgreSQL-v2.5.38,True,True,published,446785d8115f38d4bbd69b9ca2ac7aa5b83fe03b,无,v2.5.36,v2.5.36,,,物资管理查看权限与入口；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.39,LabFlow-PostgreSQL-v2.5.39,True,True,published,58caf50de5573a627187a15c7b655621f6f14238,无,v2.5.38,v2.5.38,,,物资管理接入后台配置与SSO密钥；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.40,LabFlow-PostgreSQL-v2.5.40,True,True,published,113cd07acf6e542b6f12a5fcd657b85cf60f00b3,无,v2.5.39,v2.5.39,,,首页入口卡片排版优化；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.41,LabFlow-PostgreSQL-v2.5.41,True,True,published,3375969dfa20f6de0b4d6e2ce5199dc4c8d1a6dc,无,v2.5.40,v2.5.40,,,分析公共账号多部门工作范围修复；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.42,LabFlow-PostgreSQL-v2.5.42,True,True,published,6817e2a28d8d4ed77c0ccba3a48564654ac9dc39,无,v2.5.41,v2.5.41,,,用户导入导出修复；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.43,LabFlow-PostgreSQL-v2.5.43,True,True,published,7840fb799396c83a8d9dc818e1b119338dbf6bc2,无,v2.5.42,v2.5.42,,,GitHub Release已发布；快照更新说明未同步本版标题；预传与部署状态待确认；2026-12-30补账
+v2.5.44,LabFlow-PostgreSQL-v2.5.44,True,True,published,0040b21f2e83d1ab5a200a6dea8b1714bed60f65,无,v2.5.43,v2.5.43,,,GitHub Release已发布；快照更新说明未同步本版标题；预传与部署状态待确认；2026-12-30补账
+v2.5.45,LabFlow-PostgreSQL-v2.5.45,True,True,published,2c117005778c1a8b83767157c3d8c321cce23f78,无,v2.5.44,v2.5.44,,,GitHub Release已发布；快照更新说明未同步本版标题；预传与部署状态待确认；2026-12-30补账
+v2.5.46,LabFlow-PostgreSQL-v2.5.46,True,False,tag-only,3b655b5546eb70d97794e161b2f9d26dfc51c3f9,无,v2.5.45,v2.5.45,,,只有标签无Release；不重跑旧发布入口；由后续版本承接；2026-12-30补账
+v2.5.47,LabFlow-PostgreSQL-v2.5.47,True,False,tag-only,6d4be9fb8ef6f36b974c69117afb7b4f5914a62d,无,v2.5.45,v2.5.45,,,只有标签无Release；不重跑旧发布入口；由v2.5.48承接；2026-12-30补账
+v2.5.48,LabFlow-PostgreSQL-v2.5.48,True,True,published,c11c91f11f14f6d4c07752726dcecfea3eded329,2.5.48-performance-architecture,待演练确认,v2.5.45,,,全栈性能优化；新增性能架构迁移；回滚至迁移前版本须先演练或恢复升级前备份；预传与部署状态待确认；2026-12-30补账
+v2.5.49,LabFlow-PostgreSQL-v2.5.49,True,True,published,45bbbf312f437f33a2d0dff4f952dea94e83bf1c,无,v2.5.48,v2.5.48,,,样品信息样式同步与防误触冷却；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.50,LabFlow-PostgreSQL-v2.5.50,True,True,published,95736af52fef51234d0d34e69d3f5d75da9231b3,2.5.50-tour-system,待演练确认,v2.5.49,,,全角色操作向导；新增向导系统迁移；回滚须确认向导表保留或恢复备份；预传与部署状态待确认；2026-12-30补账
+v2.5.51,LabFlow-PostgreSQL-v2.5.51,True,True,published,44f9a4ab575c0b5fb44b57c884d089220c72c1d2,无,v2.5.50,v2.5.50,,,操作向导统一管理后台；纯前端更新；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.52,LabFlow-PostgreSQL-v2.5.52,True,True,published,222711e795245ef4f3009af419507d59cb13a71c,无,v2.5.51,v2.5.51,,,全端自适应操作向导引擎；纯前端更新；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.53,LabFlow-PostgreSQL-v2.5.53,True,True,published,d58e35a8daf0056efa2babc1a34330e4e104e63b,无,v2.5.52,v2.5.52,2026-12-30,,退回追溯与送样记录等优化；GitHub Latest Release；两包已预传远端Downloads并核对SHA-256；未安装部署；2026-12-30补账

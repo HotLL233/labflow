@@ -57,6 +57,7 @@ pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-
 - Gitee发布已停用；GitHub/GHCR为唯一有效发布目标。
 - 版本内旧说明代表当时流程；现行规则以根PROJECT_MEMORY和当前共享工具为准。
 - 历史异常及清理去向见 [仓库治理记录](docs/仓库治理记录.md) 和 [安装包归档索引](docs/releases/安装包归档索引.json)。
+- 每版状态以 [版本与发布索引](docs/releases/版本与发布索引.csv) 为准（源码/标签/Release/预传/部署分开记）；出问题按 [回滚手册](docs/releases/回滚手册.md) 回滚，历史追溯见 [开发历程索引](docs/history/README.md)。最新 Release 或目录最大值不等于当前正式版，正式版只认本文件指针。
 
 删除main文件不会自动回收Git历史对象。新机用部分克隆按需取文件；本轮不强推、不删正式标签、不重写历史。
 

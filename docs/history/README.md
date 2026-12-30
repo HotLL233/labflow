@@ -18,8 +18,23 @@
 | v2.4.2—v2.4.5 | 通知/日志、辅助记录入口、首次安装及卸载重装修复 | 对应版本与完整验收记录 |
 | v2.4.6—v2.4.7 | 独立与历史辅助记录按原权限编辑/删除、版本校验和回收站 | 全文档案7.3节、当前正式源码 |
 | v2.4.12 | 分析检测统计保留入口、全部图表及既有习惯的布局；全量辅助汇总、日期人员往返与手机明细；正式 Windows / GHCR 交付 | [实施与验证对照](../ui-stats-audit/v2.4.12-实施与验证对照.md)、对应版本安装包说明与正式标签 |
+| v2.5.8—v2.5.20 | 多步骤计费、工作量API、统一登录试点、通知与工号 | 各版更新说明、发布索引 |
+| v2.5.21—v2.5.29 | 工号申请、人员通知流水、Windows在线更新 | 各版更新说明、发布索引；本地迭代并入正式版的在索引备注标明 |
+| v2.5.30—v2.5.36 | 安装器补丁、检测应收与分析报表；v2.5.36为当前正式版 | PROJECT_MEMORY本轮结论、发布索引 |
+| v2.5.38—v2.5.53 | 物资管理接入、性能优化、操作向导；46/47只有标签，53已预传未部署 | 发布索引、回滚手册；部署状态待确认 |
 | 2026-11-05 仓库治理 | 清理主线冗余二进制、Release归档、版本门禁、换机入口 | ../仓库治理记录.md |
+| 2026-12-30 版本账本整理 | 索引补账、回滚手册、历史索引、账本守卫；零删除 | ../仓库治理记录.md、PROJECT_MEMORY第14节 |
 
 [版本与发布对应表](../releases/版本与发布索引.csv) 区分“只有源码”“只有标签/失败发布”和已正式发布，
 不能按最高文件夹或包名猜测正式状态。
 原始聊天与工作过程附件不属于公开仓库，私有归档与共享结论的范围见根 README.md。
+
+## UI 与专项审计目录索引
+
+以下目录保留原路径不移动，均为当时审计/方案快照，不作为现行规则：
+
+- [audit-v2.3.28](../audit-v2.3.28/)、[ui-audit-v2.3.62](../ui-audit-v2.3.62/)、[ui-audit-v2.3.63](../ui-audit-v2.3.63/)
+- [ui-admin-audit](../ui-admin-audit/)、[ui-admin-layout](../ui-admin-layout/)、[ui-permission-audit](../ui-permission-audit/)、[ui-permission-simplify](../ui-permission-simplify/)
+- [ui-ai-assistant](../ui-ai-assistant/)、[ui-art-design-pro](../ui-art-design-pro/)、[ui-ccswitch](../ui-ccswitch/)
+- [ui-lab-rd-records](../ui-lab-rd-records/)、[ui-method-treatment](../ui-method-treatment/)、[ui-mobile-records](../ui-mobile-records/)
+- [ui-personnel-change](../ui-personnel-change/)、[ui-sample-sender](../ui-sample-sender/)、[ui-stats-audit](../ui-stats-audit/)
