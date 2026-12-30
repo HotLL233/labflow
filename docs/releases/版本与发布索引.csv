@@ -136,19 +136,19 @@ v2.5.29,LabFlow-PostgreSQL-v2.5.29,True,True,published,,,,,,,工作量 API 兼�
 v2.5.34,LabFlow-PostgreSQL-v2.5.34,True,True,published,,,,,,,检测应收、分析检测报表及通知规则与渠道删除。Windows 两包及 GHCR 已核验；未预传至生产或部署
 v2.5.35,LabFlow-PostgreSQL-v2.5.35,False,False,source-only,,无,v2.5.34,v2.5.34,,,本地迭代快照；无标签无Release；更新说明仍为v2.5.34标题；不事后补造正式发布
 v2.5.36,LabFlow-PostgreSQL-v2.5.36,True,True,current-official,462c87c6c06de75318bb04ed1242fd8c0e70f6c7,,,v2.5.34,,,修复分步检测应收工号归属及手动升级后残留的更新请求。Windows 两包及 GHCR 已核验；未预传至生产或部署；回滚目标与账本字段于2026-12-30整理时补记
-v2.5.38,LabFlow-PostgreSQL-v2.5.38,True,True,published,446785d8115f38d4bbd69b9ca2ac7aa5b83fe03b,无,v2.5.36,v2.5.36,,,物资管理查看权限与入口；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
-v2.5.39,LabFlow-PostgreSQL-v2.5.39,True,True,published,58caf50de5573a627187a15c7b655621f6f14238,无,v2.5.38,v2.5.38,,,物资管理接入后台配置与SSO密钥；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
-v2.5.40,LabFlow-PostgreSQL-v2.5.40,True,True,published,113cd07acf6e542b6f12a5fcd657b85cf60f00b3,无,v2.5.39,v2.5.39,,,首页入口卡片排版优化；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
-v2.5.41,LabFlow-PostgreSQL-v2.5.41,True,True,published,3375969dfa20f6de0b4d6e2ce5199dc4c8d1a6dc,无,v2.5.40,v2.5.40,,,分析公共账号多部门工作范围修复；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
-v2.5.42,LabFlow-PostgreSQL-v2.5.42,True,True,published,6817e2a28d8d4ed77c0ccba3a48564654ac9dc39,无,v2.5.41,v2.5.41,,,用户导入导出修复；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
-v2.5.43,LabFlow-PostgreSQL-v2.5.43,True,True,published,7840fb799396c83a8d9dc818e1b119338dbf6bc2,无,v2.5.42,v2.5.42,,,GitHub Release已发布；快照更新说明未同步本版标题；预传与部署状态待确认；2026-12-30补账
-v2.5.44,LabFlow-PostgreSQL-v2.5.44,True,True,published,0040b21f2e83d1ab5a200a6dea8b1714bed60f65,无,v2.5.43,v2.5.43,,,GitHub Release已发布；快照更新说明未同步本版标题；预传与部署状态待确认；2026-12-30补账
-v2.5.45,LabFlow-PostgreSQL-v2.5.45,True,True,published,2c117005778c1a8b83767157c3d8c321cce23f78,无,v2.5.44,v2.5.44,,,GitHub Release已发布；快照更新说明未同步本版标题；预传与部署状态待确认；2026-12-30补账
-v2.5.46,LabFlow-PostgreSQL-v2.5.46,True,False,tag-only,3b655b5546eb70d97794e161b2f9d26dfc51c3f9,无,v2.5.45,v2.5.45,,,只有标签无Release；不重跑旧发布入口；由后续版本承接；2026-12-30补账
-v2.5.47,LabFlow-PostgreSQL-v2.5.47,True,False,tag-only,6d4be9fb8ef6f36b974c69117afb7b4f5914a62d,无,v2.5.45,v2.5.45,,,只有标签无Release；不重跑旧发布入口；由v2.5.48承接；2026-12-30补账
-v2.5.48,LabFlow-PostgreSQL-v2.5.48,True,True,published,c11c91f11f14f6d4c07752726dcecfea3eded329,2.5.48-performance-architecture,待演练确认,v2.5.45,,,全栈性能优化；新增性能架构迁移；回滚至迁移前版本须先演练或恢复升级前备份；预传与部署状态待确认；2026-12-30补账
-v2.5.49,LabFlow-PostgreSQL-v2.5.49,True,True,published,45bbbf312f437f33a2d0dff4f952dea94e83bf1c,无,v2.5.48,v2.5.48,,,样品信息样式同步与防误触冷却；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
-v2.5.50,LabFlow-PostgreSQL-v2.5.50,True,True,published,95736af52fef51234d0d34e69d3f5d75da9231b3,2.5.50-tour-system,待演练确认,v2.5.49,,,全角色操作向导；新增向导系统迁移；回滚须确认向导表保留或恢复备份；预传与部署状态待确认；2026-12-30补账
-v2.5.51,LabFlow-PostgreSQL-v2.5.51,True,True,published,44f9a4ab575c0b5fb44b57c884d089220c72c1d2,无,v2.5.50,v2.5.50,,,操作向导统一管理后台；纯前端更新；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
-v2.5.52,LabFlow-PostgreSQL-v2.5.52,True,True,published,222711e795245ef4f3009af419507d59cb13a71c,无,v2.5.51,v2.5.51,,,全端自适应操作向导引擎；纯前端更新；GitHub Release已发布；预传与部署状态待确认；2026-12-30补账
+v2.5.38,LabFlow-PostgreSQL-v2.5.38,True,True,published,446785d8115f38d4bbd69b9ca2ac7aa5b83fe03b,无,v2.5.36,v2.5.36,2026-12-09,,物资管理查看权限与入口；GitHub Release已发布；远端Downloads可见双包未核SHA；部署状态待确认；2026-12-30补账
+v2.5.39,LabFlow-PostgreSQL-v2.5.39,True,True,published,58caf50de5573a627187a15c7b655621f6f14238,无,v2.5.38,v2.5.38,2026-12-09,,物资管理接入后台配置与SSO密钥；GitHub Release已发布；远端Downloads可见双包未核SHA；部署状态待确认；2026-12-30补账
+v2.5.40,LabFlow-PostgreSQL-v2.5.40,True,True,published,113cd07acf6e542b6f12a5fcd657b85cf60f00b3,无,v2.5.39,v2.5.39,2026-12-10,,首页入口卡片排版优化；GitHub Release已发布；远端Downloads可见双包未核SHA；部署状态待确认；2026-12-30补账
+v2.5.41,LabFlow-PostgreSQL-v2.5.41,True,True,published,3375969dfa20f6de0b4d6e2ce5199dc4c8d1a6dc,无,v2.5.40,v2.5.40,2026-12-10,,分析公共账号多部门工作范围修复；GitHub Release已发布；远端Downloads可见双包未核SHA；部署状态待确认；2026-12-30补账
+v2.5.42,LabFlow-PostgreSQL-v2.5.42,True,True,published,6817e2a28d8d4ed77c0ccba3a48564654ac9dc39,无,v2.5.41,v2.5.41,2026-12-16,,用户导入导出修复；GitHub Release已发布；远端Downloads可见双包未核SHA；部署状态待确认；2026-12-30补账
+v2.5.43,LabFlow-PostgreSQL-v2.5.43,True,True,published,7840fb799396c83a8d9dc818e1b119338dbf6bc2,无,v2.5.42,v2.5.42,2026-12-16,,GitHub Release已发布；快照更新说明未同步本版标题；远端Downloads可见双包未核SHA；部署状态待确认；2026-12-30补账
+v2.5.44,LabFlow-PostgreSQL-v2.5.44,True,True,published,0040b21f2e83d1ab5a200a6dea8b1714bed60f65,无,v2.5.43,v2.5.43,2026-12-16,,GitHub Release已发布；快照更新说明未同步本版标题；远端Downloads可见双包未核SHA；部署状态待确认；2026-12-30补账
+v2.5.45,LabFlow-PostgreSQL-v2.5.45,True,True,published,2c117005778c1a8b83767157c3d8c321cce23f78,无,v2.5.44,v2.5.44,2026-12-17,,GitHub Release已发布；快照更新说明未同步本版标题；远端Downloads可见双包未核SHA；部署状态待确认；2026-12-30补账
+v2.5.46,LabFlow-PostgreSQL-v2.5.46,True,False,tag-only,3b655b5546eb70d97794e161b2f9d26dfc51c3f9,无,v2.5.45,v2.5.45,2026-12-17,,只有标签无Release；不重跑旧发布入口；由后续版本承接；远端Downloads可见本地出包双包未核SHA；交接记录2026-12-18远端曾运行v2.5.46；当前部署状态待确认；2026-12-30补账
+v2.5.47,LabFlow-PostgreSQL-v2.5.47,True,False,tag-only,6d4be9fb8ef6f36b974c69117afb7b4f5914a62d,无,v2.5.45,v2.5.45,2026-12-18,,只有标签无Release；不重跑旧发布入口；由v2.5.48承接；远端Downloads可见双包且字节数与交接文档一致未核SHA；截至2026-12-18交接前未安装；之后部署待确认；2026-12-30补账
+v2.5.48,LabFlow-PostgreSQL-v2.5.48,True,True,published,c11c91f11f14f6d4c07752726dcecfea3eded329,2.5.48-performance-architecture,待演练确认,v2.5.45,2026-12-22,,全栈性能优化；新增性能架构迁移；回滚至迁移前版本须先演练或恢复升级前备份；已预传并核验大小与SHA-256；上传时未安装；后续部署待确认；2026-12-30补账
+v2.5.49,LabFlow-PostgreSQL-v2.5.49,True,True,published,45bbbf312f437f33a2d0dff4f952dea94e83bf1c,无,v2.5.48,v2.5.48,2026-12-25,,样品信息样式同步与防误触冷却；GitHub Release已发布；已预传并核验大小与SHA-256；上传时未安装；后续部署待确认；2026-12-30补账
+v2.5.50,LabFlow-PostgreSQL-v2.5.50,True,True,published,95736af52fef51234d0d34e69d3f5d75da9231b3,2.5.50-tour-system,待演练确认,v2.5.49,,,全角色操作向导；新增向导系统迁移；回滚须确认向导表保留或恢复备份；远端Downloads未见此版；其他预传路径待确认；部署待确认；2026-12-30补账
+v2.5.51,LabFlow-PostgreSQL-v2.5.51,True,True,published,44f9a4ab575c0b5fb44b57c884d089220c72c1d2,无,v2.5.50,v2.5.50,,,操作向导统一管理后台；纯前端更新；GitHub Release已发布；远端Downloads未见此版；其他预传路径待确认；部署待确认；2026-12-30补账
+v2.5.52,LabFlow-PostgreSQL-v2.5.52,True,True,published,222711e795245ef4f3009af419507d59cb13a71c,无,v2.5.51,v2.5.51,2026-12-30,,全端自适应操作向导引擎；纯前端更新；GitHub Release已发布；已预传并核验大小与SHA-256；上传时未安装；远端部署待确认；2026-12-30补账
 v2.5.53,LabFlow-PostgreSQL-v2.5.53,True,True,published,d58e35a8daf0056efa2babc1a34330e4e104e63b,无,v2.5.52,v2.5.52,2026-12-30,,退回追溯与送样记录等优化；GitHub Latest Release；两包已预传远端Downloads并核对SHA-256；未安装部署；2026-12-30补账
