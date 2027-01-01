@@ -1,13 +1,13 @@
 # labflow
 
-当前正式交付版本为 **v2.5.53**，业务源码位于 `source/LabFlow-PostgreSQL-v2.5.53/`。
-本版增强退回确认追溯与样品信息附件删除权限，优化记录列表列合并、移动端表格/卡片双模式和统计分析排版；自 v2.5.36 以来包含 v2.5.48 性能架构与 v2.5.50 操作向导两次数据库迁移。[更新说明](source/LabFlow-PostgreSQL-v2.5.53/更新说明.md) · [统计 API 接入](source/LabFlow-PostgreSQL-v2.5.53/docs/工作量API接入.md)
+当前正式交付版本为 **v2.5.55**，业务源码位于 `source/LabFlow-PostgreSQL-v2.5.55/`。
+本版新增样品信息检测评价体系、每日流水序号、个人表格样式云端保存与作废留痕，全站苹果 R 角与知微品牌字体嵌入；包含三项数据库迁移 `2.5.54-user-styles-void-trace`、`2.5.54-seq-eval`、`2.5.54-eval-media-presets`（承接 v2.5.54，标识不改名）。[更新说明](source/LabFlow-PostgreSQL-v2.5.55/更新说明.md) · [统计 API 接入](source/LabFlow-PostgreSQL-v2.5.55/docs/工作量API接入.md)
 
-Windows 在线更新源默认本地预传优先、官方 GitHub 兜底。首次启用须满足程序及更新目录的安全要求；若安装器明确提示目录所有者不受信，重复安装不会解决。[在线更新条件](source/LabFlow-PostgreSQL-v2.5.53/安装包说明.md#首次启用) · [SFTP 交接](docs/Windows-SFTP预传部署交接.md)
+Windows 在线更新源默认本地预传优先、官方 GitHub 兜底。首次启用须满足程序及更新目录的安全要求；若安装器明确提示目录所有者不受信，重复安装不会解决。[在线更新条件](source/LabFlow-PostgreSQL-v2.5.55/安装包说明.md#首次启用) · [SFTP 交接](docs/Windows-SFTP预传部署交接.md)
 
 人员变动通知按北京时间生成每日流水编号，涉及汇总的审批只更新独立《项目及人员汇总表》。工号支持管理员独立维护及个人申请，人员导出附工号，相关统计导出含「高项」。
 
-统一登录采用默认关闭的 Keycloak 试点，按账号绑定。[统一登录试点](source/LabFlow-PostgreSQL-v2.5.53/docs/统一登录试点.md)
+统一登录采用默认关闭的 Keycloak 试点，按账号绑定。[统一登录试点](source/LabFlow-PostgreSQL-v2.5.55/docs/统一登录试点.md)
 
 ## 开始开发
 
@@ -21,7 +21,7 @@ Windows 在线更新源默认本地预传优先、官方 GitHub 兜底。首次�
 $projectRoot = Read-Host '输入实际项目目录'
 git clone --branch main --filter=blob:none --sparse https://github.com/HotLL233/labflow.git $projectRoot
 Set-Location -LiteralPath $projectRoot
-git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2.5.53
+git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2.5.55
 ```
 
 根 README、PROJECT_MEMORY、AGENTS 自动保留。版本目录以当时根 README 为准，不能把目录最大值当正式版。
@@ -29,7 +29,7 @@ git sparse-checkout set .github scripts skills docs source/LabFlow-PostgreSQL-v2
 
 ```powershell
 git sparse-checkout add build-resources
-pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-PostgreSQL-v2.5.53 -InstallDependencies
+pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-PostgreSQL-v2.5.55 -InstallDependencies
 ```
 
 开发环境：Git、PowerShell 7、Node.js 24、Rust stable MSVC/C++ Build Tools；Windows本地出包需要 Inno Setup 6。
@@ -38,14 +38,14 @@ pwsh -NoProfile -File scripts/prepare-local-build.ps1 -SourceDir source/LabFlow-
 
 ## 下载正式软件
 
-- [v2.5.53 Release 及校验文件](https://github.com/HotLL233/labflow/releases/tag/v2.5.53)
-- [已有完整服务器安装的热更新包](https://github.com/HotLL233/labflow/releases/download/v2.5.53/labflow-v2.5.53-hotupdate.exe)
-- [首次安装完整包](https://github.com/HotLL233/labflow/releases/download/v2.5.53/labflow-v2.5.53.exe)
-- Docker 镜像为 `ghcr.io/hotll233/labflow:2.5.53`（`linux/amd64`）。
+- [v2.5.55 Release 及校验文件](https://github.com/HotLL233/labflow/releases/tag/v2.5.55)
+- [已有完整服务器安装的热更新包](https://github.com/HotLL233/labflow/releases/download/v2.5.55/labflow-v2.5.55-hotupdate.exe)
+- [首次安装完整包](https://github.com/HotLL233/labflow/releases/download/v2.5.55/labflow-v2.5.55.exe)
+- Docker 镜像为 `ghcr.io/hotll233/labflow:2.5.55`（`linux/amd64`）。
 
-升级前备份数据库、附件、人员变动台账和配置。从 v2.5.36 或更早版本升级将连续经过 v2.5.48、v2.5.50 两次数据库迁移，迁移不可逆，须先完成备份并准备回滚；v2.5.51 起无新增迁移。现有 `hxw_` 工作量令牌可继续使用；需同步检测金额时另行授权「检测应收」。[安装包说明](source/LabFlow-PostgreSQL-v2.5.53/安装包说明.md)
+升级前须先备份数据库、附件、人员变动台账和配置。从 v2.5.53 升级将执行三项数据库迁移 `2.5.54-user-styles-void-trace`、`2.5.54-seq-eval`、`2.5.54-eval-media-presets`（含历史流水序号回填）；从更早版本升级还将连续经过此前迁移（如 v2.5.48、v2.5.50）。迁移不可逆，须先完成备份并准备回滚，回滚至 v2.5.53 需恢复备份。现有 `hxw_` 工作量令牌可继续使用；需同步检测金额时另行授权「检测应收」。[安装包说明](source/LabFlow-PostgreSQL-v2.5.55/安装包说明.md)
 
-正式源码为 `d58e35a8daf0056efa2babc1a34330e4e104e63b`。GitHub Release v2.5.53 的 Windows 两包及三份交付文件已发布，两包已预传远端 Downloads 并核对 SHA-256；远端已运行 v2.5.53（2026-12-31 用户告知）。2026-12-31 正式版指针由 v2.5.36 推进至 v2.5.53，本次推进不改应用代码、不动标签与 Release。
+正式源码为 `985d5615d21708da1d2c5452025e8d784e922801`。GitHub Release v2.5.55 已发布，GHCR 镜像 `2.5.55` 已发布；远端尚未预传、尚未部署 v2.5.55，预传另行安排、部署由用户决定。2027-01-01 正式版指针由 v2.5.53 推进至 v2.5.55，本次推进只改仓库指针与账本状态，不改应用代码、不动标签与 Release、不部署远端。
 
 ## 仓库与发布约定
 
