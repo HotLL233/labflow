@@ -1,14 +1,15 @@
 # LabFlow 项目共享记忆与现行开发规则
 
-> 更新：2026-12-31。唯一现行长期记忆；历史原文用于追溯。
+> 更新：2027-01-01。唯一现行长期记忆；历史原文用于追溯。
 >
-> 当前正式交付为 **v2.5.53**（2026-12-31 由 v2.5.36 推进）。
-> 正式源码为 `d58e35a8daf0056efa2babc1a34330e4e104e63b`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.53)
-> GitHub Release v2.5.53 的 Windows 两包及三份交付文件已发布；两包已预传远端 Downloads 并核对 SHA-256。发布、预传、部署是三个分开的状态：远端已运行 v2.5.53（2026-12-31 用户告知），索引 `deployed` 据此记为 2026-12-31；其余中间版本部署状态仍待确认，不推断。
+> 当前正式交付为 **v2.5.55**（2027-01-01 由 v2.5.53 推进）。
+> 正式源码为 `985d5615d21708da1d2c5452025e8d784e922801`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.55)
+> GitHub Release v2.5.55 已发布，GHCR 镜像 `2.5.55` 已发布。发布、预传、部署是三个分开的状态：远端尚未预传、尚未部署 v2.5.55，索引 v2.5.55 的 `pretransferred`/`deployed` 留空，预传另行安排、部署由用户决定；v2.5.53 的预传与部署记录保留不变。
 > 本次推进只改正式版指针与账本状态，不改应用代码、不动标签与 Release、不部署远端。
 
 ## 本轮交付结论
 
+- 2027-01-01 正式版推进（纯文档与账本，不改应用代码）：用户批准将仓库正式版由 v2.5.53 推进到 v2.5.55，只改仓库指针、不部署远端。根 README 指针、本文件指针与版本索引唯一 current-official 同步为 v2.5.55，v2.5.53 转为 published 历史正式版（预传/部署记录保留）；v2.5.55 的 Release 已发布、GHCR `2.5.55` 已发布，远端尚未预传、尚未部署 v2.5.55，预传另行、部署由用户决定。升级含三项数据库迁移 `2.5.54-user-styles-void-trace`、`2.5.54-seq-eval`、`2.5.54-eval-media-presets`（含历史流水序号回填），升级前须备份数据库、附件、台账与配置并准备回滚，回滚至 v2.5.53 需恢复备份（见回滚手册）。
 - 2026-12-31 正式版推进（纯文档与账本，不改应用代码）：用户决定将仓库正式版由 v2.5.36 推进到 v2.5.53。根 README 指针、本文件指针与版本索引唯一 current-official 同步为 v2.5.53，v2.5.36 转为 published 历史正式版；v2.5.53 的 Release 已发布、两包已预传远端 Downloads 并核对 SHA-256，远端已运行 v2.5.53（2026-12-31 用户告知）；其余中间版本部署状态仍待确认。从 v2.5.36 或更早升级将连续经过 v2.5.48、v2.5.50 两次不可逆数据库迁移，升级前须备份数据库、附件、台账与配置并准备回滚（见回滚手册）。
 - 2026-12-31 v2.5.54 发布补账与重发：v2.5.54（样品信息检测评价体系、每日流水序号、个人表格样式、苹果 R 角与知微字体嵌入，新增三项数据库迁移 `2.5.54-user-styles-void-trace`、`2.5.54-seq-eval`、`2.5.54-eval-media-presets`）提交 e6fe6e7 已推 main 并打注释标签，但版本索引缺 v2.5.54 行，账本守卫在发布 CI 拦截（snapshot missing ledger row），Windows/Docker 发布均失败，无 Release、无 GHCR 产出。经用户批准破例移动未产生已发布产物的 v2.5.54 标签至补账提交后重发；正式版指针保持 v2.5.53，未预传、未部署远端。教训：账本行必须随发布提交一起进仓，发布后再补账会被守卫拦截。not_run：rust-tests、browser-acceptance、http-excel-acceptance、field-upgrade、container-runtime。
 - 2026-12-31 v2.5.55 升版重发：因移动后的 v2.5.54 标签被 `release-policy`（`Moved or deleted release tags cannot publish`）拦截，`v2.5.54` 保持 `tag-only`；按仓库惯例从 `v2.5.54` 复制新快照 `v2.5.55` 重新发布（业务代码与三项 `2.5.54-*` 数据库迁移不变，标识不改名），账本 `v2.5.55` 行随本次提交一并进仓（预记 `tag-only`，`release_exists=False`，`rollback_to=v2.5.53`，`data_compatible_with=待演练确认`）。正式版指针保持 v2.5.53，未预传、未部署远端。not_run：rust-tests、browser-acceptance、http-excel-acceptance、field-upgrade、container-runtime。
