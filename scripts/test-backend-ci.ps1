@@ -132,7 +132,7 @@ try {
     Assert-CI ((Sql 'postgres' 'SHOW port') -eq "$port" -and (Sql 'postgres' 'SELECT current_user') -eq $pgUser) 'Private PostgreSQL identity mismatch.'
     foreach ($database in @($unitDb,$backupDb,$restoreDb)) { Sql 'postgres' "CREATE DATABASE $database" | Out-Null }
     Write-Config $unitDb
-    $report.full_suite = Test-Suite 'backend-full' @('--test-threads=1','--nocapture') 3
+    $report.full_suite = Test-Suite 'backend-full' @('--test-threads=1','--nocapture') 4
     Assert-CI ($report.full_suite.passed -gt 0 -and $report.full_suite.filtered_out -eq 0) 'The full suite must execute without a name filter.'
     Write-Config $backupDb
     $env:DATABASE_URL = "postgresql://${pgUser}@127.0.0.1:${port}/$backupDb"

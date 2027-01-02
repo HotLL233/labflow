@@ -1,6 +1,6 @@
 # LabFlow 项目共享记忆与现行开发规则
 
-> 更新：2027-01-01。唯一现行长期记忆；历史原文用于追溯。
+> 更新：2027-01-03。唯一现行长期记忆；历史原文用于追溯。
 >
 > 当前正式交付为 **v2.5.55**（2027-01-01 由 v2.5.53 推进）。
 > 正式源码为 `985d5615d21708da1d2c5452025e8d784e922801`。[Windows Release](https://github.com/HotLL233/labflow/releases/tag/v2.5.55)
@@ -9,6 +9,7 @@
 
 ## 本轮交付结论
 
+- 2027-01-03 v2.5.56 发布（只发布，不预传、不部署，正式版指针保持 v2.5.55）：承接 v2.5.55 完成按钮间距与苹果 R 角全量档（方案 A 改良版）、全部 6 处卡片统一升级为 `SvgSquircleCard` 单路径方案（删除 `SquircleCard.tsx`；`package.json` 仍留无引用 `@lisse/react` 待定版清理），并修复两项预存后端问题与 CI 门禁计数：`src/api/personnel_change_handler.rs` 的 `options()` 对 `can_submit` 角色（`rd_leader`）恢复加载本实验室 `lab_catalog`/`lab_projects` 并补齐权限边界断言；`src/api/workload_api_tests.rs` 同步 `v2.5.42` 的 `manifest()` 契约断言（补 `sample-info-records` 与 `sampleInfoAttachmentEndpoint`）；`scripts/test-backend-ci.ps1` 将 `ExpectedIgnored` 精确计数由 `3` 调为 `4`。无新增数据库迁移，继承 `2.5.54-user-styles-void-trace`、`2.5.54-seq-eval`、`2.5.54-eval-media-presets` 三项迁移；`rollback_to=v2.5.55`（回滚至 `v2.5.53` 需恢复升级前备份），账本 `v2.5.56` 行随发布提交一并进仓（预记 `tag-only`）。隔离 PG 全量 Rust 单测 `473 passed; 0 failed; 4 ignored`，真实后端联调 15 路由 × 双端 30 视图与 397 次 API 调用零非 200，`verify.ps1` Build/All 通过；`not_run`：`field-upgrade`、`container-runtime`。
 - 2027-01-01 正式版推进（纯文档与账本，不改应用代码）：用户批准将仓库正式版由 v2.5.53 推进到 v2.5.55，只改仓库指针、不部署远端。根 README 指针、本文件指针与版本索引唯一 current-official 同步为 v2.5.55，v2.5.53 转为 published 历史正式版（预传/部署记录保留）；v2.5.55 的 Release 已发布、GHCR `2.5.55` 已发布，远端尚未预传、尚未部署 v2.5.55，预传另行、部署由用户决定。升级含三项数据库迁移 `2.5.54-user-styles-void-trace`、`2.5.54-seq-eval`、`2.5.54-eval-media-presets`（含历史流水序号回填），升级前须备份数据库、附件、台账与配置并准备回滚，回滚至 v2.5.53 需恢复备份（见回滚手册）。
 - 2026-12-31 正式版推进（纯文档与账本，不改应用代码）：用户决定将仓库正式版由 v2.5.36 推进到 v2.5.53。根 README 指针、本文件指针与版本索引唯一 current-official 同步为 v2.5.53，v2.5.36 转为 published 历史正式版；v2.5.53 的 Release 已发布、两包已预传远端 Downloads 并核对 SHA-256，远端已运行 v2.5.53（2026-12-31 用户告知）；其余中间版本部署状态仍待确认。从 v2.5.36 或更早升级将连续经过 v2.5.48、v2.5.50 两次不可逆数据库迁移，升级前须备份数据库、附件、台账与配置并准备回滚（见回滚手册）。
 - 2026-12-31 v2.5.54 发布补账与重发：v2.5.54（样品信息检测评价体系、每日流水序号、个人表格样式、苹果 R 角与知微字体嵌入，新增三项数据库迁移 `2.5.54-user-styles-void-trace`、`2.5.54-seq-eval`、`2.5.54-eval-media-presets`）提交 e6fe6e7 已推 main 并打注释标签，但版本索引缺 v2.5.54 行，账本守卫在发布 CI 拦截（snapshot missing ledger row），Windows/Docker 发布均失败，无 Release、无 GHCR 产出。经用户批准破例移动未产生已发布产物的 v2.5.54 标签至补账提交后重发；正式版指针保持 v2.5.53，未预传、未部署远端。教训：账本行必须随发布提交一起进仓，发布后再补账会被守卫拦截。not_run：rust-tests、browser-acceptance、http-excel-acceptance、field-upgrade、container-runtime。
